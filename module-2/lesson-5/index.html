@@ -1,0 +1,886 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"></head><body>
+<title>How Do We Really Learn?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: one slide at a time, like a projected deck; highlighter-yellow marks what to notice */
+:root{
+  --paper:#F4F6F9; --card:#FFFFFF; --ink:#16203A; --muted:#566079; --line:#D9DFE9;
+  --hl:#F6CB45; --hl-soft:#FCEFC0; --teal:#1E7568; --teal-soft:#DCEFEB; --wrong:#B93C26; --wrong-soft:#F8E1DB;
+  --display:"Young Serif", Georgia, serif; --body:"Figtree", system-ui, sans-serif; --mono:"JetBrains Mono", ui-monospace, monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#0F1420; --card:#171E2E; --ink:#E7EBF4; --muted:#9BA4BA; --line:#2A3349;
+  --hl:#E9BC36; --hl-soft:#3A3218; --teal:#58B9A9; --teal-soft:#16302C; --wrong:#E6765F; --wrong-soft:#3A1F1A; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#0F1420; --card:#171E2E; --ink:#E7EBF4; --muted:#9BA4BA; --line:#2A3349;
+  --hl:#E9BC36; --hl-soft:#3A3218; --teal:#58B9A9; --teal-soft:#16302C; --wrong:#E6765F; --wrong-soft:#3A1F1A; color-scheme:dark}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55;display:flex;flex-direction:column}
+.top{display:flex;align-items:center;gap:12px;padding:10px 16px;border-bottom:1px solid var(--line);background:var(--card);position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
+.top .tag{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.top .name{font-family:var(--display);font-size:17px}
+.top .count{margin-left:auto;font-family:var(--mono);font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.bar{height:3px;background:var(--line)}.bar i{display:block;height:100%;background:var(--hl);width:0;transition:width .3s}
+main{flex:1;padding-block:28px 110px;padding-inline:16px;width:100%;max-width:1000px;margin:0 auto}
+.slide{display:none}.slide.on{display:block;animation:in .35s ease}
+@keyframes in{from{opacity:.4;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.slide.on{animation:none}}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);margin:0 0 6px}
+h1,h2{font-family:var(--display);font-weight:400;line-height:1.15;text-wrap:balance;margin:0 0 14px}
+h1{font-size:clamp(38px,7vw,68px)} h2{font-size:clamp(26px,4vw,38px)}
+h3{font-size:18px;margin:0 0 8px}
+p{margin:0 0 12px;max-width:68ch}
+.lead{font-size:20px;color:var(--muted)}
+mark{background:var(--hl-soft);color:inherit;padding:0 3px;border-radius:3px;box-shadow:inset 0 -2px 0 var(--hl)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:18px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px}
+.grid2>*,.grid3>*{min-width:0}
+.stack{display:flex;flex-direction:column;gap:14px}
+ol.prompts{margin:0;padding-left:1.3em;display:flex;flex-direction:column;gap:10px;font-size:19px}
+button{font:inherit;cursor:pointer}
+.btn{border:1px solid var(--ink);background:var(--ink);color:var(--paper);border-radius:999px;padding:9px 18px;font-weight:600;font-size:15px}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn:disabled{opacity:.4;cursor:default}
+.btn:focus-visible,.opt:focus-visible,.chip:focus-visible,.tile:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,.bin:focus-visible,.flip:focus-visible,.wordbtn:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.cover{display:grid;gap:22px;padding-top:4vh}
+.cover .meta{display:flex;flex-wrap:wrap;gap:8px}
+.pill{font-family:var(--mono);font-size:12px;border:1px solid var(--line);border-radius:999px;padding:4px 10px;color:var(--muted);background:var(--card)}
+.spin-card{min-height:150px;display:flex;align-items:center;justify-content:center;text-align:center;font-family:var(--display);font-size:clamp(22px,3.4vw,30px);line-height:1.25;padding:24px}
+.spin-card.rolling{color:var(--muted)}
+/* article */
+.article{font-family:var(--body);font-size:17px;line-height:1.7}
+.article h3{font-family:var(--display);font-weight:400;font-size:24px;line-height:1.2;margin-bottom:4px}
+.article .src{font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:.03em;margin-bottom:14px}
+.article p{margin-bottom:12px}
+.article .pn{font-family:var(--mono);font-size:11px;color:var(--muted);margin-right:6px}
+/* dialogue */
+.dialogue{display:flex;flex-direction:column;gap:4px;font-size:16px}
+.line{display:grid;grid-template-columns:70px 1fr;gap:10px;padding:5px 8px;border-radius:8px}
+.line b{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;padding-top:3px}
+.line.m b{color:var(--teal)} .line.d b{color:var(--muted)}
+.line.speaking{background:var(--hl-soft)}
+.context{font-style:italic;color:var(--muted)}
+/* quiz */
+.item{display:flex;flex-direction:column;gap:8px;padding:12px 0;border-top:1px solid var(--line)}
+.item:first-child{border-top:0;padding-top:0}
+.item .q{font-weight:500}
+.n{font-family:var(--mono);font-size:12px;color:var(--muted);margin-right:6px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:8px;padding:6px 12px;font-size:15px;text-align:left}
+.opt.right{background:var(--teal-soft);border-color:var(--teal)}
+.opt.wrong{background:var(--wrong-soft);border-color:var(--wrong)}
+.fb{font-size:14px;min-height:1.2em}.fb.ok{color:var(--teal)}.fb.no{color:var(--wrong)}
+.build{min-height:44px;border:1px dashed var(--line);border-radius:8px;padding:6px;display:flex;flex-wrap:wrap;gap:6px;background:var(--paper)}
+.tiles{display:flex;flex-wrap:wrap;gap:6px}
+.tile{border:1px solid var(--ink);background:var(--card);color:var(--ink);border-radius:6px;padding:4px 10px;font-size:15px}
+.tile.used{visibility:hidden}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:6px 10px;font-size:15px;text-align:left}
+.chip.sel{border-color:var(--ink);box-shadow:0 0 0 2px var(--hl)}
+.chip.right{border-color:var(--teal);background:var(--teal-soft)} .chip.wrong{border-color:var(--wrong);background:var(--wrong-soft)}
+.bins{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px}
+.bin{border:2px dashed var(--line);border-radius:12px;padding:12px;min-height:130px;background:var(--card);text-align:left;color:var(--ink);display:flex;flex-direction:column;gap:8px}
+.bin h4{margin:0;font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.bin .chips{flex-direction:column}
+details.reveal{border:1px solid var(--line);border-radius:10px;background:var(--card)}
+details.reveal summary{cursor:pointer;padding:12px 16px;font-weight:600;list-style:none}
+details.reveal summary::-webkit-details-marker{display:none}
+details.reveal summary::after{content:"Show";float:right;font-family:var(--mono);font-size:12px;color:var(--teal);padding-top:3px}
+details.reveal[open] summary::after{content:"Hide"}
+details.reveal .body{padding:0 16px 14px}
+.formula{display:flex;flex-wrap:wrap;gap:6px}
+.formula span{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 12px;text-align:center;min-width:90px}
+.formula span small{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:500}
+.into{font-size:21px;font-family:var(--display)}
+.into em{font-style:normal;color:var(--teal)}
+input[type=text],textarea{width:100%;font:inherit;font-size:15px;border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:var(--paper);color:var(--ink)}
+select{font:inherit;font-size:15px;border:1px solid var(--line);border-radius:6px;padding:2px 6px;background:var(--paper);color:var(--ink);max-width:100%}
+select.ok{border-color:var(--teal);background:var(--teal-soft)} select.no{border-color:var(--wrong);background:var(--wrong-soft)}
+.profile{font-size:17px;line-height:2.1}
+.model{font-size:14px;color:var(--teal);display:none}.show-models .model{display:block}
+.flip{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:14px;min-height:110px;text-align:left;color:var(--ink);display:flex;flex-direction:column;gap:6px}
+.flip .w{font-family:var(--display);font-size:20px}
+.flip .back{display:none;font-size:14px;color:var(--muted)}
+.flip.on .back{display:block}
+.flip .hint{font-family:var(--mono);font-size:11px;color:var(--muted);margin-top:auto}
+/* challenge */
+.challenge{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:18px}
+.challenge>*{min-width:0}
+.words3{display:flex;flex-wrap:wrap;gap:10px}
+.wordbtn{border:2px solid var(--ink);background:var(--card);color:var(--ink);border-radius:10px;padding:10px 14px;font-family:var(--display);font-size:20px}
+.wordbtn.used{background:var(--teal-soft);border-color:var(--teal);text-decoration:line-through;text-decoration-color:var(--teal)}
+.bank{display:flex;flex-wrap:wrap;gap:6px}
+.bank span{font-family:var(--mono);font-size:12px;border:1px solid var(--line);border-radius:999px;padding:3px 9px;color:var(--muted)}
+.role{border:2px solid var(--ink);border-radius:14px;background:var(--card);padding:20px;display:flex;flex-direction:column;gap:6px;min-height:200px}
+.role .who{font-family:var(--display);font-size:28px}
+.role dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:6px 0 0;font-size:15px}
+.role dt{font-family:var(--mono);font-size:11px;text-transform:uppercase;color:var(--muted);padding-top:3px}
+.role dd{margin:0}
+.timer{font-family:var(--mono);font-size:40px;font-variant-numeric:tabular-nums}
+.checklist{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px}
+.checklist label{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+.checklist input{margin-top:5px;width:18px;height:18px;accent-color:var(--teal);flex:none}
+.score{font-family:var(--mono);font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+.big{font-family:var(--display);font-size:34px}
+.nav{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:space-between;gap:10px;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));background:var(--card);border-top:1px solid var(--line);z-index:5}
+.nav .mid{font-family:var(--mono);font-size:12px;color:var(--muted);align-self:center;text-align:center;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;min-width:0}
+.talk{display:flex;flex-direction:column;gap:2px;font-size:16px;line-height:1.65}
+.talk p{max-width:none;margin:0;padding:6px 10px;border-radius:8px}
+.talk p.speaking{background:var(--hl-soft)}
+.talk .pn{font-family:var(--mono);font-size:11px;color:var(--muted);margin-right:6px}
+.talk.scroll{max-height:62vh;overflow-y:auto}
+.stage-card{display:flex;align-items:center;gap:14px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.stage-card .art{width:56px;height:56px;border-radius:50%;background:var(--ink);color:var(--hl);display:flex;align-items:center;justify-content:center;font-family:var(--display);font-size:20px;flex:none}
+.stage-card .t{font-weight:600}.stage-card .s{font-family:var(--mono);font-size:11px;color:var(--muted)}
+.bio{line-height:2.1}
+.focus{background:var(--hl-soft);box-shadow:inset 0 -2px 0 var(--hl);border-radius:3px;padding:0 3px}
+.frame{font-family:var(--mono);font-size:14px;background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:8px 12px;line-height:1.7}
+.answer{border:1px solid var(--line);border-radius:10px;background:var(--card);padding:10px 14px;display:none}
+.answer.on{display:block}
+.mythcard{border:2px solid var(--ink);border-radius:14px;background:var(--card);padding:20px;display:flex;flex-direction:column;gap:10px;min-height:220px}
+.mythcard .myth{font-family:var(--display);font-size:clamp(20px,3vw,26px);line-height:1.3}
+.mythcard .ev{display:none;border-top:1px solid var(--line);padding-top:10px;font-size:15px}
+.mythcard.open .ev{display:block}
+.mythcard .tag{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--wrong)}
+.mythcard.open .tag{color:var(--teal)}
+.bld{display:flex;flex-direction:column;gap:8px;padding:12px 0;border-top:1px solid var(--line)}
+.bld:first-of-type{border-top:0;padding-top:0}
+.build .tile{visibility:visible}
+.interview{line-height:2.2}
+.interview .q{font-weight:600;color:var(--teal);display:block;margin-top:8px;line-height:1.5}
+.interview .q:first-child{margin-top:0}
+/* Lesson 4 additions: Asch flash cards, infographic, quiz show board, talk planner, rubric */
+.flash{min-height:150px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;padding:20px;text-align:center}
+.flash span{font-family:var(--display);font-size:clamp(20px,3vw,28px);opacity:0;transition:opacity .25s}
+.flash span.in{opacity:1}
+.rate{display:flex;align-items:center;gap:12px}
+.rate input[type=range]{flex:1;accent-color:var(--teal)}
+.rate output{font-family:var(--mono);font-size:22px;min-width:2ch;text-align:right}
+.ig{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr));gap:14px}
+.ig>*{min-width:0}
+.igcard{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;display:flex;flex-direction:column;gap:6px;position:relative}
+.igcard .stat{font-family:var(--display);font-size:clamp(30px,4.5vw,44px);line-height:1;color:var(--teal)}
+.igcard .ref{font-family:var(--mono);font-size:11px;color:var(--muted)}
+.igcard p{font-size:15px;margin:0}
+.igcard.warn{border:2px solid var(--wrong)}
+.igcard.warn .stat{color:var(--wrong)}
+.igcard.tips{grid-column:1/-1;background:var(--hl-soft);border-color:var(--hl)}
+.igcard.tips ul{margin:0;padding-left:1.2em;columns:2 260px;column-gap:28px;font-size:15px}
+.igcard.tips li{margin-bottom:6px;break-inside:avoid}
+.board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.board .cat{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);text-align:center;padding:6px 2px}
+.board button.val{border:2px solid var(--ink);background:var(--ink);color:var(--hl);border-radius:10px;padding:14px 4px;font-family:var(--display);font-size:24px}
+.board button.val.done{background:var(--card);color:var(--line);border-color:var(--line)}
+.board button.val:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
+.qs-card{min-height:170px;display:flex;flex-direction:column;justify-content:center;gap:10px}
+.qs-card .task{font-family:var(--display);font-size:clamp(20px,3vw,26px);line-height:1.3}
+.planner td:first-child{width:150px}
+.planner .tm{font-family:var(--mono);font-size:11px;color:var(--muted);display:block}
+.rubric{display:flex;flex-direction:column;gap:8px}
+.rubric .crit{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;border-top:1px solid var(--line);padding-top:8px}
+.rubric .crit:first-child{border-top:0;padding-top:0}
+.rubric .crit small{display:block;color:var(--muted);font-size:13px}
+.rubric .pts{display:flex;gap:4px}
+.rubric .pts button{width:36px;height:36px;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:8px;font-family:var(--mono)}
+.rubric .pts button.sel{background:var(--teal);border-color:var(--teal);color:var(--paper)}
+.rubric .pts button:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
+.timer.warn{color:var(--wrong)}
+.stagecue{font-family:var(--mono);font-size:13px;color:var(--teal)}
+.chunk{font-size:20px;line-height:1.9}
+.chunk .p1{color:var(--muted);padding:0 4px}
+.chunk .p2{color:var(--wrong);padding:0 4px;font-weight:700}
+.chunk b{background:var(--hl-soft);box-shadow:inset 0 -2px 0 var(--hl);font-weight:600;padding:0 2px;border-radius:3px}
+.conf{line-height:2.2}
+/* Lesson 5 additions: ranking game, evidence table, bar chart, technique duel, listener card */
+.rankpool{display:flex;flex-direction:column;gap:8px}
+.rankbtn{border:1px solid var(--ink);background:var(--card);color:var(--ink);border-radius:10px;padding:10px 14px;text-align:left;font-size:16px}
+.rankbtn small{display:block;color:var(--muted);font-size:13px}
+.rankbtn.used{opacity:.35}
+.rankbtn:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
+ol.ranked{margin:0;padding-left:1.6em;display:flex;flex-direction:column;gap:8px;font-size:18px;min-height:200px}
+ol.ranked li::marker{font-family:var(--mono);color:var(--teal)}
+.badge{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:3px 9px;white-space:nowrap}
+.badge.hi{background:var(--teal-soft);color:var(--teal);border:1px solid var(--teal)}
+.badge.mid{background:var(--hl-soft);color:var(--ink);border:1px solid var(--hl)}
+.badge.lo{background:var(--wrong-soft);color:var(--wrong);border:1px solid var(--wrong)}
+.ev td:nth-child(3){font-family:var(--mono);font-size:14px;color:var(--muted);text-align:center}
+.line{grid-template-columns:78px 1fr}
+.line p{margin:0;max-width:none}
+.line.h b{color:var(--teal)} .line.s b{color:var(--wrong)}
+.dialogue.scroll{max-height:62vh;overflow-y:auto}
+.chart{display:flex;flex-direction:column;gap:14px}
+.chart .grp h4{margin:0 0 6px;font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:500}
+.barrow{display:grid;grid-template-columns:120px 1fr 52px;gap:10px;align-items:center;font-size:15px;margin-bottom:6px}
+.barrow .track{height:22px;background:var(--paper);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.barrow .fill{height:100%;background:var(--teal)}
+.barrow .fill.alt{background:var(--hl)}
+.barrow .v{font-family:var(--mono);font-size:14px;text-align:right}
+.duel{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:stretch}
+.duel .side{border:2px solid var(--ink);border-radius:14px;background:var(--card);padding:18px;font-family:var(--display);font-size:clamp(20px,3vw,26px);line-height:1.25;display:flex;align-items:center;justify-content:center;text-align:center;min-height:120px}
+.duel .vs{align-self:center;font-family:var(--mono);font-size:14px;color:var(--muted)}
+.duel .side.you{box-shadow:0 0 0 3px var(--hl)}
+@media (max-width:560px){.duel{grid-template-columns:1fr}.duel .vs{text-align:center}}
+.ptsrow{display:flex;flex-wrap:wrap;gap:6px}
+.ptsrow button{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:8px;padding:6px 10px;font-size:14px}
+.ptsrow button:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
+.voicemail{border-left:4px solid var(--hl)}
+.voicemail .from{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.voicemail .msg{font-family:var(--display);font-size:clamp(19px,2.8vw,24px);line-height:1.35}
+</style>
+
+<header class="top">
+  <span class="tag">Module 2 · Lesson 5</span>
+  <span class="name">How Do We Really Learn?</span>
+  <span class="count" id="count">1 / 18</span>
+</header>
+<div class="bar"><i id="prog"></i></div>
+
+<main id="deck">
+
+<!-- 1 -->
+<section class="slide" data-label="Welcome">
+  <div class="cover">
+    <p class="eyebrow">Academic English &amp; Conversation · Module 2 · Learning &amp; Education</p>
+    <h1>How Do We <mark>Really</mark> Learn?</h1>
+    <p class="lead">Today you will rank popular study techniques, listen to a podcast about what research really says, learn to compare things like an academic, and give evidence-based advice on air.</p>
+    <div class="meta"><span class="pill">Podcast</span><span class="pill">Real research</span><span class="pill">Comparatives &amp; superlatives</span><span class="pill">Ranking game</span><span class="pill">Technique Duel</span></div>
+  </div>
+</section>
+
+<!-- 2 -->
+<section class="slide" data-label="Warm-up: How do you study?">
+  <p class="eyebrow">Warm-up · How do you study?</p>
+  <h2>Before an important exam, what do you usually do? Tick everything you do.</h2>
+  <div class="grid2">
+    <div class="panel">
+      <ul class="checklist">
+        <li><label><input type="checkbox"><span>I read my notes or the book again, two or three times.</span></label></li>
+        <li><label><input type="checkbox"><span>I highlight or underline the important parts.</span></label></li>
+        <li><label><input type="checkbox"><span>I write a summary of each chapter.</span></label></li>
+        <li><label><input type="checkbox"><span>I make flashcards or answer practice questions.</span></label></li>
+        <li><label><input type="checkbox"><span>I study a little every day for a week or two.</span></label></li>
+        <li><label><input type="checkbox"><span>I study everything the night before.</span></label></li>
+        <li><label><input type="checkbox"><span>I mix different topics in the same study session.</span></label></li>
+        <li><label><input type="checkbox"><span>I explain the topic to a friend without notes.</span></label></li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h3>Let's talk</h3>
+      <ol class="prompts">
+        <li>Which of these do you do most often? Why?</li>
+        <li>Think of something you learned very well. How did you learn it?</li>
+        <li>Have you ever studied hard for an exam and then forgotten everything a week later? What happened?</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- 3 -->
+<section class="slide" data-label="Predict: rank the techniques">
+  <p class="eyebrow">Predict · Ranking game</p>
+  <h2>Researchers tested these six techniques. Which work best? Tap them in order, from most to least effective.</h2>
+  <div class="grid2">
+    <div class="panel stack">
+      <div class="rankpool" id="rankPool">
+        <button class="rankbtn" data-t="reread">Rereading<small>reading the text or your notes again</small></button>
+        <button class="rankbtn" data-t="highlight">Highlighting<small>marking the important parts while you read</small></button>
+        <button class="rankbtn" data-t="summary">Summarising<small>writing short summaries of what you read</small></button>
+        <button class="rankbtn" data-t="testing">Practice testing<small>flashcards, practice questions, testing yourself</small></button>
+        <button class="rankbtn" data-t="spacing">Distributed practice<small>spreading your study over days or weeks</small></button>
+        <button class="rankbtn" data-t="interleave">Interleaved practice<small>mixing different topics or problem types</small></button>
+      </div>
+    </div>
+    <div class="panel stack">
+      <h3>Your ranking</h3>
+      <ol class="ranked" id="ranked"></ol>
+      <div class="row"><button class="btn ghost" id="rankReset">Start again</button></div>
+      <p style="font-size:15px;color:var(--muted);margin:0">Explain your top choice and your bottom choice: "I think … is the most effective because …" Keep your ranking. You'll check it after the podcast.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 4 -->
+<section class="slide" data-label="Listen: The Study Room">
+  <p class="eyebrow">Listen · Podcast</p>
+  <h2>The Study Room · "Close the Book"</h2>
+  <div class="grid2">
+    <div class="stack">
+      <div class="stage-card"><div class="art">SR</div><div><div class="t">The Study Room</div><div class="s">Host: Hannah Brooks · Guest: Dr Sam Okoye, cognitive psychologist · 3½ min</div></div></div>
+      <p class="context">A first-year student called Camila sent the podcast a question about studying. Listen to the answer.</p>
+      <audio id="talkAudio" controls preload="metadata" src="audio/podcast.mp3" style="width:100%"></audio>
+      <div class="row"><button class="btn ghost" id="hideTx">Hide transcript</button><a class="btn ghost" href="audio/podcast.mp3" download>Download audio</a></div>
+      <div class="panel" data-quiz>
+        <h3>First listening · the main idea</h3>
+        <p style="font-size:15px;color:var(--muted)">What is Sam's main message for Camila?</p>
+        <div class="item" data-answer="b"><div class="opts" style="flex-direction:column">
+          <button class="opt" data-v="a">Read your notes more times and highlight only the key words.</button>
+          <button class="opt" data-v="b">Test yourself instead of rereading, and spread your study over time.</button>
+          <button class="opt" data-v="c">Find your learning style and use only materials in that style.</button>
+        </div><div class="fb"></div></div>
+      </div>
+      <div class="panel" data-quiz>
+        <h3>Second listening · details</h3>
+        <div class="item" data-answer="F" data-why="False. Five minutes later, the rereaders remembered a little more. The testing group only did better a week later."><div class="q"><span class="n">1</span>The testing group remembered more than the rereaders five minutes later.</div><div class="opts"><button class="opt" data-v="T">True</button><button class="opt" data-v="F">False</button></div><div class="fb"></div></div>
+        <div class="item" data-answer="T"><div class="q"><span class="n">2</span>The rereaders were more confident than the testers.</div><div class="opts"><button class="opt" data-v="T">True</button><button class="opt" data-v="F">False</button></div><div class="fb"></div></div>
+        <div class="item" data-answer="F" data-why="False. You study for the same total time, but you spread it out."><div class="q"><span class="n">3</span>Distributed practice means studying for more hours in total.</div><div class="opts"><button class="opt" data-v="T">True</button><button class="opt" data-v="F">False</button></div><div class="fb"></div></div>
+        <div class="item" data-answer="T"><div class="q"><span class="n">4</span>Sam thinks learning styles are the biggest myth in education.</div><div class="opts"><button class="opt" data-v="T">True</button><button class="opt" data-v="F">False</button></div><div class="fb"></div></div>
+        <p class="score" data-score></p>
+      </div>
+    </div>
+    <div class="panel dialogue scroll" id="talk">
+      <div class="line h"><b>Hannah</b><p>Welcome to The Study Room, the podcast about learning smarter, not harder. I'm Hannah Brooks. Today's question comes from Camila, a first-year student in Toronto. She writes: "I reread my notes three times before every exam, and I highlight everything. But a week later, I've forgotten most of it. What am I doing wrong?" To answer her, I'm joined by cognitive psychologist Dr Sam Okoye. Welcome, Sam.</p></div>
+      <div class="line s"><b>Sam</b><p>Thanks, Hannah. And Camila, you're not alone. Rereading and highlighting are probably the most popular study techniques in the world. Unfortunately, they're also among the least effective.</p></div>
+      <div class="line h"><b>Hannah</b><p>Really? But rereading feels so productive.</p></div>
+      <div class="line s"><b>Sam</b><p>That's the problem. When you read something for the third time, it feels familiar, so you think you know it. But familiarity isn't the same as memory. It's a very common misconception.</p></div>
+      <div class="line h"><b>Hannah</b><p>So what works better?</p></div>
+      <div class="line s"><b>Sam</b><p>In 2013, a team led by John Dunlosky reviewed the evidence for ten popular techniques. Only two got the highest rating: practice testing and distributed practice. Highlighting and rereading got the lowest rating.</p></div>
+      <div class="line h"><b>Hannah</b><p>Practice testing? That sounds less fun than reading.</p></div>
+      <div class="line s"><b>Sam</b><p>It's less comfortable, yes, but it's more effective. Here's a famous experiment. In 2006, Henry Roediger and Jeffrey Karpicke asked students to learn a short scientific text. One group read it again and again. Another group read it once, and then tried to retrieve it from memory: they wrote down everything they could remember, without looking.</p></div>
+      <div class="line h"><b>Hannah</b><p>And the rereaders did better, I imagine?</p></div>
+      <div class="line s"><b>Sam</b><p>At first, yes. Five minutes later, they remembered a little more than the testing group. But one week later, the testing group remembered sixty-one percent of the text, and the rereading group remembered only forty percent. The testing group retained more in the long term. And here's the most surprising part: the rereaders were more confident than the testers. They thought they had learned more.</p></div>
+      <div class="line h"><b>Hannah</b><p>That's so counterintuitive! The group that felt better actually did worse.</p></div>
+      <div class="line s"><b>Sam</b><p>Exactly. Retrieval feels harder, and that difficulty is what makes memories stronger.</p></div>
+      <div class="line h"><b>Hannah</b><p>And distributed practice?</p></div>
+      <div class="line s"><b>Sam</b><p>That's the opposite of cramming. When you cram, you study for eight hours the night before the exam. With distributed practice, you study for the same total time, but you spread it out: one hour a day over a week or two. It isn't as exhausting as cramming, and it boosts long-term memory.</p></div>
+      <div class="line h"><b>Hannah</b><p>What about learning styles? I've always thought I'm a visual learner.</p></div>
+      <div class="line s"><b>Sam</b><p>That's probably the biggest myth in education. Many people believe they learn best through pictures, or sounds, or movement. But in 2008, a review by Harold Pashler and his colleagues found very little evidence for this idea. A so-called visual learner doesn't learn better from pictures than from words.</p></div>
+      <div class="line h"><b>Hannah</b><p>OK. So give Camila one evidence-based tip.</p></div>
+      <div class="line s"><b>Sam</b><p>Close the book and test yourself. Make flashcards, answer the questions at the end of the chapter, or explain the topic to a friend without your notes. It's harder than rereading, but in study after study, it outperforms rereading. Oh, and start earlier than you think you need to.</p></div>
+      <div class="line h"><b>Hannah</b><p>Close the book, and start earlier. Thank you, Sam. That's all for today. See you next week in The Study Room.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 -->
+<section class="slide" data-label="Check your ranking">
+  <p class="eyebrow">Read · What the research says</p>
+  <h2>Dunlosky et al. (2013) reviewed hundreds of studies. Compare their ratings with your ranking.</h2>
+  <div class="grid2">
+    <div class="panel tbl ev">
+      <table><thead><tr><th>Technique</th><th>Rating</th><th>Your rank</th></tr></thead><tbody id="evBody">
+        <tr data-t="testing"><td>Practice testing</td><td><span class="badge hi">High</span></td><td>–</td></tr>
+        <tr data-t="spacing"><td>Distributed practice</td><td><span class="badge hi">High</span></td><td>–</td></tr>
+        <tr data-t="interleave"><td>Interleaved practice</td><td><span class="badge mid">Moderate</span></td><td>–</td></tr>
+        <tr data-t="summary"><td>Summarising</td><td><span class="badge lo">Low</span></td><td>–</td></tr>
+        <tr data-t="highlight"><td>Highlighting</td><td><span class="badge lo">Low</span></td><td>–</td></tr>
+        <tr data-t="reread"><td>Rereading</td><td><span class="badge lo">Low</span></td><td>–</td></tr>
+      </tbody></table>
+      <p class="score" id="rankScore" style="margin-top:10px"></p>
+      <p style="font-size:13px;color:var(--muted);margin:6px 0 0">Source: Dunlosky, Rawson, Marsh, Nathan &amp; Willingham (2013), <i>Psychological Science in the Public Interest</i>. The review rated ten techniques; six are shown here. The podcast host and guest are fictional; the studies they describe are real.</p>
+    </div>
+    <div class="panel stack">
+      <h3>Think deeper</h3>
+      <ol class="prompts" style="font-size:17px">
+        <li>The three "low" techniques are the most popular with students. Why do you think that is?</li>
+        <li>Five minutes after studying, rereading looked better. A week later, testing was better. What does this tell us about cramming?</li>
+        <li>"Low utility" doesn't mean "useless". When could a summary still be useful?</li>
+        <li>Which technique will you try this week? How exactly will you use it?</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- 6 -->
+<section class="slide" data-label="Vocabulary in context">
+  <p class="eyebrow">Vocabulary · Talking about learning</p>
+  <h2>Words from the podcast: guess the meaning, then tap to check.</h2>
+  <p style="color:var(--muted)">Every quote is from the podcast. Use the context to guess before you tap.</p>
+  <div class="grid3" id="voices">
+    <button class="flip"><span>"They're among the least <mark>effective</mark>."</span><span class="back"><b>producing the result you want</b> · an effective technique / method · effectiveness (n.)</span><span class="hint">tap</span></button>
+    <button class="flip"><span>"It's a very common <mark>misconception</mark>."</span><span class="back"><b>an idea that many people believe, but that is wrong</b> · a common / popular misconception about X</span><span class="hint">tap</span></button>
+    <button class="flip"><span>"…tried to <mark>retrieve</mark> it from memory."</span><span class="back"><b>find information and bring it back</b> · retrieve information · retrieval (n.) · retrieval practice</span><span class="hint">tap</span></button>
+    <button class="flip"><span>"The testing group <mark>retained</mark> more."</span><span class="back"><b>kept something, especially in your memory</b> · retain information / knowledge · retention (n.)</span><span class="hint">tap</span></button>
+    <button class="flip"><span>"…in the <mark>long term</mark>."</span><span class="back"><b>over a long period of time, in the future</b> · in the long term (n.) · long-term memory (adj.) · ≠ short-term</span><span class="hint">tap</span></button>
+    <button class="flip"><span>"That's so <mark>counterintuitive</mark>!"</span><span class="back"><b>the opposite of what you naturally expect</b> · a counterintuitive result / finding</span><span class="hint">tap</span></button>
+    <button class="flip"><span>"That's the opposite of <mark>cramming</mark>."</span><span class="back"><b>studying a lot in a short time just before an exam</b> · cram for an exam</span><span class="hint">tap</span></button>
+    <button class="flip"><span>"…and it <mark>boosts</mark> long-term memory."</span><span class="back"><b>increases or improves something</b> · boost memory / performance / confidence · a boost (n.)</span><span class="hint">tap</span></button>
+    <button class="flip"><span>"Give Camila one <mark>evidence-based</mark> tip."</span><span class="back"><b>based on scientific research, not on opinion</b> · an evidence-based approach / method</span><span class="hint">tap</span></button>
+    <button class="flip"><span>"…it <mark>outperforms</mark> rereading."</span><span class="back"><b>does better than something or someone</b> · X outperforms Y · outperform the other group</span><span class="hint">tap</span></button>
+  </div>
+  <div class="row" style="margin-top:14px"><button class="btn ghost" id="allMeanings">Show all meanings</button></div>
+  <div class="panel" style="margin-top:14px">
+    <h3>Notice</h3>
+    <p style="margin:0">Which three words have a noun ending in <i>-al</i>, <i>-ion</i> or <i>-ness</i>? Which word is a verb that already contains a comparison? Which word from Lesson 4 also describes something based on research? (Clue: <i>a ______ source</i>.)</p>
+  </div>
+</section>
+
+<!-- 7 -->
+<section class="slide" data-label="Ask the Tutor">
+  <p class="eyebrow">Vocabulary · Ask the Tutor</p>
+  <h2>Lucas, a first-year law student, wrote to the university's study column. Complete the tutor's reply.</h2>
+  <div class="grid2">
+    <div class="panel profile" id="vocabGaps">
+      <p class="eyebrow" style="margin:0 0 6px">Ask the Tutor · Student Life Weekly</p>
+      <p class="context" style="line-height:1.6">"I study for ten hours the night before every exam, but my grades are getting worse. Help!" Lucas</p>
+      Dear Lucas, many students <select data-gap="cram"></select> like this, but it isn't a very <select data-gap="effective"></select> way to learn. It's a common <select data-gap="misconception"></select> that more hours in one night means better results. You may remember a lot the next morning, but you won't <select data-gap="retain"></select> much, and it doesn't help your <select data-gap="long-term"></select> memory. Here's an <select data-gap="evidence-based"></select> alternative: after each class, close your notes and try to <select data-gap="retrieve"></select> the main ideas from memory. It sounds <select data-gap="counterintuitive"></select>, because it feels harder than rereading, but students who test themselves usually <select data-gap="outperform"></select> students who only reread. Short daily sessions will <select data-gap="boost"></select> your confidence, too. Good luck! Ms Reyes
+      <div class="row" style="margin-top:10px"><button class="btn" id="gapCheck">Check</button><span class="score" id="gapScore"></span></div>
+    </div>
+    <div class="stack">
+      <details class="reveal"><summary>Check the patterns</summary><div class="body">
+        <div class="tbl"><table><thead><tr><th>Word</th><th>Pattern</th></tr></thead><tbody>
+          <tr><td>cram</td><td>cram <b>for</b> an exam · cramming (n.)</td></tr>
+          <tr><td>retain / retrieve</td><td>retain → <b>retention</b> · retrieve → <b>retrieval</b></td></tr>
+          <tr><td>long term</td><td><i>in the long term</i> (noun, no hyphen) · <i>long-term memory</i> (adjective, hyphen)</td></tr>
+          <tr><td>outperform</td><td>X outperforms Y (no <i>than</i>): <i>Testing outperforms rereading.</i></td></tr>
+          <tr><td>boost</td><td>boost + noun: <i>boost your memory / confidence / grades</i></td></tr>
+          <tr><td>misconception</td><td>a misconception <b>about</b> X · <i>It's a misconception that…</i></td></tr>
+        </tbody></table></div>
+      </div></details>
+      <div class="panel">
+        <h3>Your turn</h3>
+        <ol class="prompts" style="font-size:17px">
+          <li>Do you agree with Ms Reyes? What would you add to her advice?</li>
+          <li>What's a common misconception about learning a language?</li>
+          <li>What's the most effective way you've found to retain new words?</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 -->
+<section class="slide" data-label="Study Habits Wheel">
+  <p class="eyebrow">Speaking challenge · Study Habits Wheel</p>
+  <h2>Spin. Talk for 60 seconds and use all three words.</h2>
+  <div class="challenge">
+    <div class="panel stack">
+      <div class="big" id="chQ" aria-live="polite">Press Spin to start round 1.</div>
+      <div class="words3" id="chW"></div>
+      <p style="font-size:15px;color:var(--muted)">Tap a word when you use it correctly. Your teacher then asks one follow-up question. Answer it with a new word from the bank for a bonus point.</p>
+      <div class="row"><button class="btn" id="chDeal">Spin</button><button class="btn ghost" id="chBonus" disabled>+1 bonus</button></div>
+    </div>
+    <div class="panel stack">
+      <div class="row" style="justify-content:space-between"><span class="timer" id="chT">1:00</span><button class="btn ghost" id="chStart">Start timer</button></div>
+      <div><span class="score">Round</span> <span class="big" id="chR">0</span> <span class="score" style="margin-left:18px">Points</span> <span class="big" id="chP">0</span></div>
+      <h3>Word bank</h3>
+      <div class="bank"><span>effective</span><span>a misconception</span><span>retrieve</span><span>retain</span><span>in the long term</span><span>counterintuitive</span><span>cram</span><span>boost</span><span>evidence-based</span><span>outperform</span><span>a setback</span><span>in hindsight</span><span>resilience</span><span>come across as</span></div>
+      <p style="font-size:15px;color:var(--muted)">Swap roles in round 3: you spin, your teacher talks, and you ask the follow-up.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 9 -->
+<section class="slide" data-label="Notice: comparing">
+  <p class="eyebrow">Notice · Comparing things</p>
+  <h2>Sam and Hannah compare a lot. How do they do it? Sort the sentences from the podcast.</h2>
+  <p style="color:var(--muted)">Tap a sentence, then tap a group.</p>
+  <div class="panel stack" data-sorter>
+    <div class="chips pool">
+      <button class="chip" data-g="a">That sounds less fun than reading.</button>
+      <button class="chip" data-g="c">Rereading and highlighting are probably the most popular study techniques in the world.</button>
+      <button class="chip" data-g="b">It isn't as exhausting as cramming.</button>
+      <button class="chip" data-g="a">They remembered a little more than the testing group.</button>
+      <button class="chip" data-g="c">They're also among the least effective.</button>
+      <button class="chip" data-g="a">The rereaders were more confident than the testers.</button>
+      <button class="chip" data-g="b">Familiarity isn't the same as memory.</button>
+      <button class="chip" data-g="c">Only two got the highest rating.</button>
+      <button class="chip" data-g="a">It's harder than rereading.</button>
+      <button class="chip" data-g="c">That's probably the biggest myth in education.</button>
+      <button class="chip" data-g="a">A so-called visual learner doesn't learn better from pictures than from words.</button>
+    </div>
+    <div class="bins">
+      <button class="bin" data-bin="a"><h4>Two things are different: comparative + than</h4><div class="chips"></div></button>
+      <button class="bin" data-bin="b"><h4>Equal or not equal: (not) as … as · the same as</h4><div class="chips"></div></button>
+      <button class="bin" data-bin="c"><h4>One is at the top or bottom of a group: superlative</h4><div class="chips"></div></button>
+    </div>
+    <div class="row"><button class="btn" data-sort-check>Check</button><button class="btn ghost" data-sort-reset>Start again</button><span class="score" data-sort-score></span></div>
+  </div>
+</section>
+
+<!-- 10 -->
+<section class="slide" data-label="Comparatives & superlatives: the rules">
+  <p class="eyebrow">Grammar · Comparatives and superlatives</p>
+  <h2>Why do we say <i>harder</i> but <i>more effective</i>?</h2>
+  <div class="grid2">
+    <div class="panel stack">
+      <ol class="prompts" style="font-size:17px">
+        <li>Look at <i>harder</i>, <i>biggest</i>, <i>highest</i>. How many syllables do <i>hard</i>, <i>big</i> and <i>high</i> have?</li>
+        <li>Now look at <i>more confident</i>, <i>the most popular</i>, <i>the least effective</i>. What changes?</li>
+        <li>Which word always comes after a comparative? Which word usually comes before a superlative?</li>
+        <li>Sam says "the most popular study techniques <b>in</b> the world" and "the biggest myth <b>in</b> education". Which preposition follows a superlative + place or group?</li>
+      </ol>
+      <div class="formula"><span><small>compare two</small>X is more effective <b>than</b> Y</span><span><small>equal / not equal</small>X is (not) <b>as</b> effective <b>as</b> Y</span><span><small>top of a group</small>X is <b>the most</b> effective <b>in / of</b>…</span></div>
+    </div>
+    <div class="stack">
+      <details class="reveal"><summary>Forms</summary><div class="body">
+        <div class="tbl"><table><thead><tr><th>Adjective</th><th>Comparative</th><th>Superlative</th></tr></thead><tbody>
+          <tr><td>1 syllable: hard, long</td><td>hard<b>er</b>, long<b>er</b></td><td>the hard<b>est</b>, the long<b>est</b></td></tr>
+          <tr><td>ends in vowel + consonant: big</td><td>bi<b>gg</b>er</td><td>the bi<b>gg</b>est</td></tr>
+          <tr><td>2 syllables ending in -y: easy</td><td>eas<b>ier</b></td><td>the eas<b>iest</b></td></tr>
+          <tr><td>2+ syllables: effective</td><td><b>more / less</b> effective</td><td><b>the most / the least</b> effective</td></tr>
+          <tr><td>irregular</td><td>good → <b>better</b> · bad → <b>worse</b> · far → <b>further</b></td><td><b>the best</b> · <b>the worst</b> · <b>the furthest</b></td></tr>
+          <tr><td>adverbs</td><td>well → <b>better</b> · often → <b>more often</b></td><td><b>best</b> · <b>most often</b></td></tr>
+        </tbody></table></div>
+      </div></details>
+      <details class="reveal"><summary>Academic patterns</summary><div class="body">
+        <p><b>Compare results:</b> <i>Testing produced better results than rereading.</i> · <i>The testing group remembered more than the rereading group.</i></p>
+        <p><b>Without "more":</b> <i>Testing <u>outperformed</u> rereading.</i></p>
+        <p><b>Less is not the same as fewer:</b> <i>less effective, less time</i> (uncountable) · <i>fewer students, fewer mistakes</i> (countable)</p>
+        <p><b>One of many:</b> <i>one of the most effective <u>techniques</u></i> (plural noun) · <i>among the least effective</i></p>
+        <p><b>Experience:</b> <i>the best teacher I've ever had</i> (superlative + present perfect, from Lesson 2)</p>
+      </div></details>
+      <details class="reveal"><summary>Common mistakes</summary><div class="body">
+        <p><s>more easy</s> → easier · <s>more better</s> → better · <s>the most good</s> → the best<br><s>more effective that rereading</s> → than · <s>as effective than</s> → as effective <b>as</b><br><s>the best technique of the world</s> → <b>in</b> the world · <s>one of the most important technique</s> → techniques<br><s>less students</s> → <b>fewer</b> students</p>
+      </div></details>
+    </div>
+  </div>
+</section>
+
+<!-- 11 -->
+<section class="slide" data-label="Say it naturally">
+  <p class="eyebrow">Say it naturally</p>
+  <h2>The small words are weak. Stress the words that carry the meaning.</h2>
+  <div class="grid2">
+    <div class="panel stack">
+      <p class="chunk">Testing yourself is more ef<b>FEC</b>tive <span class="p1">/ðən/</span> re<b>READ</b>ing.</p>
+      <p class="chunk"><b>CRAM</b>ming isn't <span class="p1">/əz/</span> ef<b>FEC</b>tive <span class="p1">/əz/</span> dis<b>TRIB</b>uted <b>PRAC</b>tice.</p>
+      <p class="chunk">It's <b>ONE</b> <span class="p1">/əv ðə/</span> <b>BIG</b>gest <b>MYTHS</b> <span class="p1">/ɪn/</span> edu<b>CA</b>tion.</p>
+      <div class="row"><button class="btn ghost" data-audio="audio/model-1.mp3">Listen 1</button><button class="btn ghost" data-audio="audio/model-2.mp3">Listen 2</button><button class="btn ghost" data-audio="audio/model-3.mp3">Listen 3</button></div>
+      <p style="font-size:15px;color:var(--muted)"><i>than</i> sounds like /ðən/ and <i>as</i> sounds like /əz/: short and quiet. Don't say "THAN" or "AS" with full stress.</p>
+    </div>
+    <div class="panel stack">
+      <h3>Your turn</h3>
+      <ol class="prompts" style="font-size:17px">
+        <li>Listen and repeat each sentence. Keep <i>than</i> and <i>as</i> short.</li>
+        <li>Make your own sentence about two ways to learn English, and say it three times.</li>
+        <li>Your teacher says a sentence with a strong "THAN". Can you hear the difference?</li>
+      </ol>
+      <input type="text" aria-label="Your sentence" placeholder="Watching series is … than …">
+    </div>
+  </div>
+</section>
+
+<!-- 12 -->
+<section class="slide" data-label="Practice 1: the research summary">
+  <p class="eyebrow">Practice 1</p>
+  <h2>A student wrote a short summary of the research for a seminar. Choose the right words.</h2>
+  <div class="grid2">
+    <div class="panel conf">
+      <p class="eyebrow" style="margin:0">Seminar notes · Learning Sciences 101</p>
+      Dunlosky and colleagues (2013) found that practice testing was <select data-ans="more effective" data-opts="more effective|most effective|effectiver"></select> than rereading. Highlighting received one of the <select data-ans="lowest" data-opts="lowest|lower|most low"></select> ratings in the review. Distributed practice is not as tiring <select data-ans="as" data-opts="as|than|that"></select> cramming, and it produces <select data-ans="better" data-opts="better|more good|best"></select> long-term results. In fact, it was one of the two <select data-ans="most useful techniques" data-opts="most useful techniques|more useful techniques|most useful technique"></select> in the review.
+      <br>Many students think rereading is the <select data-ans="easiest" data-opts="easiest|most easy|easier"></select> way to study, but it is <select data-ans="less" data-opts="less|least|fewer"></select> effective than testing yourself. In Roediger and Karpicke's study (2006), the testing group read the text <select data-ans="fewer" data-opts="fewer|less|least"></select> times than the rereading group, but remembered more. Finally, Pashler et al. (2008) showed that the evidence for learning styles is weaker <select data-ans="than" data-opts="than|that|as"></select> many teachers believe. Perhaps the <select data-ans="biggest" data-opts="biggest|bigger|most big"></select> lesson is simple: close the book.
+      <div class="row" style="margin-top:8px"><button class="btn" data-sel-check>Check</button><span class="score" data-sel-score></span></div>
+    </div>
+    <div class="panel stack">
+      <h3>Explain it</h3>
+      <ol class="prompts" style="font-size:17px">
+        <li>Why is it <i>fewer times</i> but <i>less effective</i>?</li>
+        <li>Why is it <i>techniques</i> after "one of the two most useful"?</li>
+        <li>Which sentence would sound more academic with <i>outperformed</i>? Rewrite it.</li>
+      </ol>
+      <p style="color:var(--muted);font-size:15px">All three studies in the summary are real.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 13 -->
+<section class="slide" data-label="Practice 2: describe the data">
+  <p class="eyebrow">Practice 2 · Describing data</p>
+  <h2>Roediger &amp; Karpicke (2006): build sentences that describe the results.</h2>
+  <div class="grid2">
+    <div class="panel chart">
+      <div class="grp"><h4>How many times they read the text (average)</h4>
+        <div class="barrow"><span>Rereading group</span><span class="track"><span class="fill alt" style="display:block;width:100%"></span></span><span class="v">≈14</span></div>
+        <div class="barrow"><span>Testing group</span><span class="track"><span class="fill" style="display:block;width:24%"></span></span><span class="v">≈3.4</span></div></div>
+      <div class="grp"><h4>How much they remembered one week later</h4>
+        <div class="barrow"><span>Rereading group</span><span class="track"><span class="fill alt" style="display:block;width:40%"></span></span><span class="v">40%</span></div>
+        <div class="barrow"><span>Testing group</span><span class="track"><span class="fill" style="display:block;width:61%"></span></span><span class="v">61%</span></div></div>
+      <div class="grp"><h4>How confident they felt</h4>
+        <p style="margin:0;font-size:15px">The rereading group felt more confident about remembering the text.</p></div>
+      <p style="font-size:13px;color:var(--muted);margin:0">Figures from Experiment 2 of the study, as reported by Washington University in St. Louis.</p>
+    </div>
+    <div class="panel stack" id="builder">
+      <p style="font-size:15px;color:var(--muted);margin:0">Tap the words in order. Tap a word in the answer to send it back.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 14 -->
+<section class="slide" data-label="Game: Technique Duel">
+  <p class="eyebrow">Game · Technique Duel</p>
+  <h2>Two options. You defend one, your teacher defends the other. 60 seconds each.</h2>
+  <div class="stack">
+    <div class="duel" id="duel"><div class="side you" id="dA">Press Deal.</div><span class="vs">VS</span><div class="side" id="dB">…</div></div>
+    <div class="grid2">
+      <div class="panel stack">
+        <div class="row"><button class="btn" id="dDeal">Deal</button><button class="btn ghost" id="dEv" disabled>What does the research say?</button><span class="score" id="dLeft"></span></div>
+        <div class="answer" id="dAns"></div>
+        <div class="row" style="justify-content:space-between"><span class="timer" id="dT">1:00</span><button class="btn ghost" id="dStart">Start timer</button></div>
+      </div>
+      <div class="panel stack">
+        <h3>Points for the speaker</h3>
+        <div class="ptsrow"><button data-p="1">+1 comparative + than</button><button data-p="1">+1 (not) as … as</button><button data-p="2">+2 superlative</button><button data-p="1">+1 word from today</button><button data-p="2">+2 evidence ("Research shows…")</button></div>
+        <div class="row"><button class="btn ghost" id="dWho">Scoring: You</button><span class="score">You</span> <span class="big" id="dYou">0</span> <span class="score" style="margin-left:14px">Teacher</span> <span class="big" id="dTeach">0</span></div>
+        <p style="font-size:14px;color:var(--muted);margin:0">The listener taps the points. After both turns, the listener asks one tough question.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 15 -->
+<section class="slide" data-label="On air: you're the guest">
+  <p class="eyebrow">Production · On air</p>
+  <h2>You're the guest on The Study Room. Answer a listener's question in 90 seconds.</h2>
+  <div class="grid2">
+    <div class="stack">
+      <div class="panel voicemail stack" id="vm" aria-live="polite"><span class="from">Voicemail</span><span class="msg">Press Next listener.</span></div>
+      <div class="row"><button class="btn" id="vmNext">Next listener</button><span class="score" id="vmLeft"></span></div>
+      <div class="panel stack">
+        <div class="row" style="justify-content:space-between"><span class="timer" id="vT">1:30</span><span class="row"><button class="btn ghost" id="vStart">Start</button><button class="btn ghost" id="vReset">Reset</button></span></div>
+        <p style="font-size:15px;color:var(--muted);margin:0">1 minute to plan with notes, then 90 seconds on air. Your teacher is the host: they can interrupt with one question.</p>
+      </div>
+    </div>
+    <div class="panel stack">
+      <h3>Your answer must…</h3>
+      <ul class="checklist">
+        <li><label><input type="checkbox"><span>start like Sam: <i>Thanks, Hannah. And [name], …</i></span></label></li>
+        <li><label><input type="checkbox"><span>use at least two comparatives with <i>than</i></span></label></li>
+        <li><label><input type="checkbox"><span>use one superlative and one <i>(not) as … as</i></span></label></li>
+        <li><label><input type="checkbox"><span>use four words from today (retain, cram, counterintuitive…)</span></label></li>
+        <li><label><input type="checkbox"><span>refer to evidence: <i>Research shows… · In study after study…</i></span></label></li>
+        <li><label><input type="checkbox"><span>end with one clear, evidence-based tip</span></label></li>
+      </ul>
+      <p style="color:var(--muted);font-size:15px">Then swap: you are the host, and your teacher answers a new voicemail. Interrupt once with a follow-up question.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 16 -->
+<section class="slide" data-label="Feedback">
+  <p class="eyebrow">Feedback</p>
+  <h2>Two stars and a wish</h2>
+  <div class="grid2">
+    <div class="panel stack">
+      <h3>Your teacher's feedback</h3>
+      <div><label for="st1">★ Star 1: something that worked well</label><input type="text" id="st1"></div>
+      <div><label for="st2">★ Star 2: something that worked well</label><input type="text" id="st2"></div>
+      <div><label for="w1">Wish: one thing to improve</label><input type="text" id="w1"></div>
+      <p style="color:var(--muted);font-size:15px">And you: which comparison was the hardest to say? Why?</p>
+    </div>
+    <div class="panel stack">
+      <h3>After this lesson, I can…</h3>
+      <ul class="checklist">
+        <li><label><input type="checkbox"><span>compare study techniques with comparatives, superlatives and <i>(not) as … as</i></span></label></li>
+        <li><label><input type="checkbox"><span>describe research results and simple data with comparison language</span></label></li>
+        <li><label><input type="checkbox"><span>explain why some techniques work better than others, with evidence</span></label></li>
+        <li><label><input type="checkbox"><span>use ten new words about learning (retain, retrieve, cram, outperform…)</span></label></li>
+        <li><label><input type="checkbox"><span>give evidence-based advice in a short spoken answer</span></label></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 17 -->
+<section class="slide" data-label="Phrases to keep">
+  <p class="eyebrow">Take these with you</p>
+  <h2>Phrases for comparing and giving evidence</h2>
+  <div class="grid3">
+    <div class="panel"><h3>Comparing two things</h3><p>X is more / less effective than Y.<br>X isn't as effective as Y.<br>X produced better results than Y.<br>X outperformed Y.</p></div>
+    <div class="panel"><h3>The top and the bottom</h3><p>the most / least effective technique in the review<br>one of the most popular techniques<br>among the least effective<br>the best teacher I've ever had</p></div>
+    <div class="panel"><h3>Referring to evidence</h3><p>Research shows / suggests that…<br>In study after study, …<br>The evidence for X is weak.<br>It's a common misconception that…</p></div>
+  </div>
+</section>
+
+<!-- 18 -->
+<section class="slide" data-label="Before you go">
+  <p class="eyebrow">Before you go</p>
+  <h2>Three quick questions</h2>
+  <div class="panel stack" style="max-width:760px">
+    <div><label for="e1">1. In one sentence, what did Roediger and Karpicke find?</label><textarea id="e1" rows="2"></textarea></div>
+    <div><label for="e2">2. Correct the sentence: "Highlighting is more easy than testing, but it's the less effective technique of the review."</label><textarea id="e2" rows="2"></textarea></div>
+    <div><label for="e3">3. Use <i>counterintuitive</i> in a sentence about learning English.</label><textarea id="e3" rows="2"></textarea></div>
+  </div>
+</section>
+
+</main>
+
+<nav class="nav">
+  <button class="btn ghost" id="prev">← Back</button>
+  <span class="mid" id="mid"></span>
+  <button class="btn" id="next">Next →</button>
+</nav>
+
+<script>
+(function(){
+const slides=[...document.querySelectorAll('.slide')];
+let i=0;
+const count=document.getElementById('count'),prog=document.getElementById('prog'),mid=document.getElementById('mid');
+function show(n){
+  i=Math.max(0,Math.min(slides.length-1,n));
+  slides.forEach((s,k)=>s.classList.toggle('on',k===i));
+  count.textContent=(i+1)+' / '+slides.length;
+  prog.style.width=((i+1)/slides.length*100)+'%';
+  mid.textContent=slides[i].dataset.label||'';
+  document.getElementById('prev').disabled=i===0;
+  document.getElementById('next').disabled=i===slides.length-1;
+  try{history.replaceState(null,'','#s'+(i+1))}catch(e){}
+  window.scrollTo(0,0);
+}
+document.getElementById('prev').onclick=()=>show(i-1);
+document.getElementById('next').onclick=()=>show(i+1);
+document.addEventListener('keydown',e=>{
+  if(/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))return;
+  if(e.key==='ArrowRight'||e.key==='PageDown')show(i+1);
+  if(e.key==='ArrowLeft'||e.key==='PageUp')show(i-1);
+});
+const m=/^#s(\d+)$/.exec(location.hash);show(m?+m[1]-1:0);
+const shuffle=a=>{for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a};
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fmt=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+
+// ranking game
+const ranked=document.getElementById('ranked'),rankBtns=[...document.querySelectorAll('#rankPool .rankbtn')];let order=[];
+const names={};rankBtns.forEach(b=>names[b.dataset.t]=b.childNodes[0].textContent.trim());
+function drawRank(){
+  ranked.innerHTML=order.map(t=>`<li>${names[t]}</li>`).join('');
+  rankBtns.forEach(b=>{b.classList.toggle('used',order.includes(b.dataset.t));b.disabled=order.includes(b.dataset.t)});
+  const rows=[...document.querySelectorAll('#evBody tr')];
+  rows.forEach(r=>{const k=order.indexOf(r.dataset.t);r.cells[2].textContent=k<0?'–':String(k+1)});
+  const out=document.getElementById('rankScore');
+  if(order.length===6){const top=order.slice(0,2).filter(t=>t==='testing'||t==='spacing').length;const bottom=order.slice(3).filter(t=>['reread','highlight','summary'].includes(t)).length;out.textContent=`Your top 2: ${top} / 2 rated "High" · Your bottom 3: ${bottom} / 3 rated "Low"`}
+  else out.textContent=order.length?'Finish your ranking on the previous slide to see your score.':'Make your ranking on the previous slide first.';
+}
+rankBtns.forEach(b=>b.onclick=()=>{if(!order.includes(b.dataset.t)){order.push(b.dataset.t);drawRank()}});
+document.getElementById('rankReset').onclick=()=>{order=[];drawRank()};
+drawRank();
+
+// audio
+const clip=new Audio();
+const talk=document.getElementById('talk');
+const paras=[...talk.querySelectorAll('.line')];
+const talkAudio=document.getElementById('talkAudio');
+document.querySelectorAll('[data-audio]').forEach(b=>b.onclick=()=>{talkAudio.pause();clip.src=b.dataset.audio;clip.currentTime=0;clip.play()});
+const starts=[0.4, 23.44, 35.9, 38.72, 50.67, 52.63, 69.21, 72.41, 95.05, 97.89, 122.15, 126.78, 132.93, 135.08, 154.52, 158.53, 180.25, 183.5, 201.93];
+let cur=-1;
+talkAudio.addEventListener('play',()=>clip.pause());
+talkAudio.addEventListener('timeupdate',()=>{
+  let k=-1;starts.forEach((t,i)=>{if(talkAudio.currentTime>=t-0.1)k=i});
+  if(talkAudio.ended)k=-1;
+  if(k===cur)return;cur=k;
+  paras.forEach((l,i)=>l.classList.toggle('speaking',i===k));
+  if(k>=0&&talk.style.visibility!=='hidden')paras[k].scrollIntoView({block:'nearest',behavior:'smooth'});
+});
+talkAudio.addEventListener('ended',()=>paras.forEach(l=>l.classList.remove('speaking')));
+paras.forEach((l,i)=>{l.style.cursor='pointer';l.title='Play from here';l.onclick=()=>{talkAudio.currentTime=starts[i];talkAudio.play()}});
+document.getElementById('hideTx').onclick=e=>{const h=talk.style.visibility==='hidden';talk.style.visibility=h?'':'hidden';e.target.textContent=h?'Hide transcript':'Show transcript'};
+
+// quizzes
+document.querySelectorAll('[data-quiz]').forEach(q=>{
+  const items=[...q.querySelectorAll('.item')];const score=q.querySelector('[data-score]');
+  const upd=()=>{const done=items.filter(it=>it.dataset.done);const right=done.filter(it=>it.dataset.done==='1').length;if(score)score.textContent=done.length?`Score: ${right} / ${items.length}`:''};
+  items.forEach(it=>{
+    const fb=it.querySelector('.fb');
+    it.querySelectorAll('.opt').forEach(o=>o.onclick=()=>{
+      if(it.dataset.done)return;
+      const ok=o.dataset.v===it.dataset.answer;o.classList.add(ok?'right':'wrong');
+      if(!ok)it.querySelectorAll('.opt').forEach(x=>{if(x.dataset.v===it.dataset.answer)x.classList.add('right')});
+      it.dataset.done=ok?'1':'0';
+      fb.className='fb '+(ok?'ok':'no');fb.textContent=ok?(it.dataset.why?'Correct. '+it.dataset.why:'Correct.'):(it.dataset.why||'Not quite. Look at the correct answer.');
+      upd();
+    });
+  });
+});
+
+// flip cards
+document.querySelectorAll('.flip').forEach(f=>f.onclick=()=>f.classList.toggle('on'));
+document.getElementById('allMeanings').onclick=e=>{const cards=[...document.querySelectorAll('#voices .flip')];const open=!cards.every(c=>c.classList.contains('on'));cards.forEach(c=>c.classList.toggle('on',open));e.target.textContent=open?'Hide all meanings':'Show all meanings'};
+
+// tutor reply gap fill
+const gaps=[...document.querySelectorAll('#vocabGaps select')];
+const gopts=gaps.map(g=>g.dataset.gap).sort((a,b)=>a.localeCompare(b));
+gaps.forEach(g=>{g.innerHTML='<option value="">……</option>'+gopts.map(o=>`<option>${o}</option>`).join('');g.setAttribute('aria-label','Gap')});
+document.getElementById('gapCheck').onclick=()=>{let r=0;gaps.forEach(g=>{const ok=g.value===g.dataset.gap;if(ok)r++;g.className=g.value?(ok?'ok':'no'):''});document.getElementById('gapScore').textContent=`${r} / ${gaps.length}`};
+
+// inline selects
+document.querySelectorAll('select[data-opts]').forEach(s=>{s.innerHTML='<option value="">……</option>'+shuffle(s.dataset.opts.split('|')).map(o=>`<option>${o}</option>`).join('');s.setAttribute('aria-label','Choose the words')});
+document.querySelectorAll('[data-sel-check]').forEach(b=>b.onclick=()=>{const p=b.closest('.panel'),ss=[...p.querySelectorAll('select[data-ans]')];let r=0;ss.forEach(s=>{const ok=s.value===s.dataset.ans;if(ok)r++;s.className=s.value?(ok?'ok':'no'):''});p.querySelector('[data-sel-score]').textContent=`${r} / ${ss.length}`});
+
+// study habits wheel
+const chQs=["Describe the most effective way you have ever learned something.","Talk about a time you crammed for an exam. How did it go?","What's a common misconception about learning English?","How do you retain new vocabulary? What works best for you?","Describe the best teacher you've ever had. What made them better than the others?","Talk about a study habit you want to change, and why.","Which is more useful for a career: a degree or work experience?","Is it fair to assess students with exams? What's a better way?"];
+const chWords=["effective","a misconception","retrieve","retain","in the long term","counterintuitive","cram","boost","evidence-based","outperform"];
+let chPool=[],rounds=0,points=0,bonusUsed=false;
+const chQ=document.getElementById('chQ'),chW=document.getElementById('chW'),chR=document.getElementById('chR'),chP=document.getElementById('chP'),chB=document.getElementById('chBonus');
+document.getElementById('chDeal').onclick=()=>{
+  if(!chPool.length)chPool=shuffle([...chQs]);
+  const final=chPool.pop();rounds++;chR.textContent=rounds;
+  let t=0;
+  const tick=()=>{chQ.textContent=chQs[Math.floor(Math.random()*chQs.length)];if(++t<8&&!reduce)setTimeout(tick,60+t*14);else chQ.textContent=final};tick();
+  chW.innerHTML='';shuffle([...chWords]).slice(0,3).forEach(w=>{const b=document.createElement('button');b.className='wordbtn';b.textContent=w;b.onclick=()=>{b.classList.toggle('used');points+=b.classList.contains('used')?1:-1;chP.textContent=points};chW.appendChild(b)});
+  chB.disabled=false;bonusUsed=false;resetCh();
+};
+chB.onclick=()=>{if(bonusUsed)return;bonusUsed=true;points++;chP.textContent=points;chB.disabled=true};
+let cs=60,cid=null;const chT=document.getElementById('chT'),chS=document.getElementById('chStart');
+const cf=()=>chT.textContent=fmt(cs);
+function resetCh(){clearInterval(cid);cid=null;cs=60;cf();chS.textContent='Start timer'}
+chS.onclick=()=>{if(cid){clearInterval(cid);cid=null;chS.textContent='Start timer';return}if(cs<=0)cs=60;chS.textContent='Pause';cid=setInterval(()=>{cs--;cf();if(cs<=0){clearInterval(cid);cid=null;chS.textContent='Start timer';chT.textContent="Time's up"}},1000)};
+
+// sorter
+document.querySelectorAll('[data-sorter]').forEach(S=>{
+  const poolEl=S.querySelector('.pool'),chips=[...poolEl.children],bins=[...S.querySelectorAll('.bin')],out=S.querySelector('[data-sort-score]');let sel=null;
+  chips.forEach(c=>c.onclick=e=>{e.stopPropagation();const inBin=c.closest('.bin');if(sel&&sel!==c&&inBin){sel.classList.remove('sel','right','wrong');inBin.querySelector('.chips').appendChild(sel);sel=null;return}chips.forEach(x=>x.classList.remove('sel'));if(sel===c){sel=null;return}sel=c;c.classList.add('sel')});
+  bins.forEach(b=>b.onclick=()=>{if(!sel)return;sel.classList.remove('sel','right','wrong');b.querySelector('.chips').appendChild(sel);sel=null});
+  S.querySelector('[data-sort-check]').onclick=()=>{let r=0,n=0;bins.forEach(b=>b.querySelectorAll('.chip').forEach(c=>{n++;const ok=c.dataset.g===b.dataset.bin;if(ok)r++;c.classList.toggle('right',ok);c.classList.toggle('wrong',!ok)}));out.textContent=`${r} / ${chips.length} correct`+(n<chips.length?` · ${chips.length-n} still to sort`:'')};
+  S.querySelector('[data-sort-reset]').onclick=()=>{chips.forEach(c=>{c.classList.remove('sel','right','wrong');poolEl.appendChild(c)});sel=null;out.textContent=''};
+});
+
+// sentence builder
+const sents=["The testing group remembered more than the rereading group.","The rereading group read the text more often than the testing group.","The testing group didn't read the text as often as the rereading group.","The rereaders were more confident than the testers.","In the long term, rereading was less effective than testing."];
+const builder=document.getElementById('builder');
+sents.forEach((s,k)=>{
+  const words=s.split(' ');
+  const d=document.createElement('div');d.className='bld';
+  d.innerHTML=`<div><span class="n">${k+1}</span></div><div class="build" aria-label="Your sentence"></div><div class="tiles"></div><div class="row"><button class="btn ghost">Check</button><span class="fb"></span></div>`;
+  const build=d.querySelector('.build'),tiles=d.querySelector('.tiles'),fb=d.querySelector('.fb');
+  shuffle([...words]).forEach(w=>{const t=document.createElement('button');t.className='tile';t.textContent=w;t.onclick=()=>{if(t.parentNode===tiles){build.appendChild(t)}else{tiles.appendChild(t)}fb.textContent='';fb.className='fb'};tiles.appendChild(t)});
+  d.querySelector('.btn').onclick=()=>{const got=[...build.children].map(x=>x.textContent).join(' ');const ok=got===s;fb.className='fb '+(ok?'ok':'no');fb.textContent=ok?'Correct.':(tiles.children.length?'Use all the words.':'Not quite. Try another order.')};
+  builder.appendChild(d);
+});
+const own=document.createElement('div');own.className='bld';own.innerHTML='<label for="ownS">Now write one sentence of your own about the chart, with a superlative or <i>outperform</i>.</label><input type="text" id="ownS">';builder.appendChild(own);
+
+// technique duel
+const duels=[
+ ["Flashcards","Rereading your notes","Research favours flashcards: practice testing got the highest rating in Dunlosky et al. (2013); rereading got a low rating."],
+ ["Studying a little every day","Studying all night before the exam","Distributed practice got the highest rating. Cramming can work for a test the next morning, but you retain much less in the long term."],
+ ["Taking notes by hand","Typing notes on a laptop","A famous 2014 study (Mueller & Oppenheimer) found handwriting better, but later replications, such as Morehead et al. (2019), found only small differences that were not statistically significant. The evidence is weaker than many people think."],
+ ["Studying alone","Studying in a group",null],
+ ["Online courses","Face-to-face classes",null],
+ ["Exams","Projects and presentations",null],
+ ["Learning English with series","Learning English with a coursebook",null],
+ ["Studying in the morning","Studying at night",null]
+];
+let dPool=[],dCur=null,dScorer='you',dY=0,dTc=0;
+const dA=document.getElementById('dA'),dB=document.getElementById('dB'),dEv=document.getElementById('dEv'),dAns=document.getElementById('dAns'),dLeft=document.getElementById('dLeft');
+document.getElementById('dDeal').onclick=()=>{if(!dPool.length)dPool=shuffle([...duels]);dCur=dPool.pop();const sw=Math.random()<.5;dA.textContent=sw?dCur[1]:dCur[0];dB.textContent=sw?dCur[0]:dCur[1];dAns.classList.remove('on');dEv.disabled=!dCur[2];dEv.textContent=dCur[2]?'What does the research say?':'No clear answer: your opinion';dLeft.textContent=dPool.length+' left';resetD()};
+dEv.onclick=()=>{if(dCur&&dCur[2]){dAns.textContent=dCur[2];dAns.classList.add('on')}};
+const dWho=document.getElementById('dWho');dWho.onclick=()=>{dScorer=dScorer==='you'?'teacher':'you';dWho.textContent='Scoring: '+(dScorer==='you'?'You':'Teacher');dA.classList.toggle('you',dScorer==='you');dB.classList.toggle('you',dScorer!=='you')};
+document.querySelectorAll('.ptsrow button').forEach(b=>b.onclick=()=>{const p=+b.dataset.p;if(dScorer==='you'){dY+=p;document.getElementById('dYou').textContent=dY}else{dTc+=p;document.getElementById('dTeach').textContent=dTc}});
+let ds=60,did=null;const dT=document.getElementById('dT'),dS=document.getElementById('dStart');
+function resetD(){clearInterval(did);did=null;ds=60;dT.textContent=fmt(ds);dS.textContent='Start timer'}
+dS.onclick=()=>{if(did){clearInterval(did);did=null;dS.textContent='Start timer';return}if(ds<=0)ds=60;dS.textContent='Pause';did=setInterval(()=>{ds--;dT.textContent=fmt(ds);if(ds<=0){clearInterval(did);did=null;dS.textContent='Start timer';dT.textContent="Time's up"}},1000)};
+
+// voicemails
+const vms=[
+ ["Mei, master's student, Melbourne","I have a big exam in three weeks and four books to read. How should I organise my study time?"],
+ ["Jonas, English learner, Berlin","I'm learning English, and I always forget new words after a few days. What's the best way to remember them?"],
+ ["Aisha, first-year biology student, Leeds","My teacher says highlighting is a waste of time. Is she right? I love my highlighters!"],
+ ["Pedro, engineering student, Porto","I'm a visual learner, so I only study with videos. Is that a problem?"],
+ ["Grace, nursing student, Dublin","Is it better to study alone or with friends before the final exams?"],
+ ["Omar, PhD student, Toronto","I read research papers all day, but I can't remember them a week later. What should I do?"]
+];
+let vPool=[];const vm=document.getElementById('vm'),vmLeft=document.getElementById('vmLeft');
+document.getElementById('vmNext').onclick=()=>{if(!vPool.length)vPool=shuffle([...vms]);const v=vPool.pop();vm.innerHTML=`<span class="from">Voicemail · ${v[0]}</span><span class="msg">"${v[1]}"</span>`;vmLeft.textContent=vPool.length+' left';resetV()};
+let vs=90,vid=null;const vT=document.getElementById('vT'),vS=document.getElementById('vStart');
+function resetV(){clearInterval(vid);vid=null;vs=90;vT.textContent=fmt(vs);vT.classList.remove('warn');vS.textContent='Start'}
+vS.onclick=()=>{if(vid){clearInterval(vid);vid=null;vS.textContent='Start';return}if(vs<=0)vs=90;vS.textContent='Pause';vid=setInterval(()=>{vs--;vT.textContent=fmt(vs);vT.classList.toggle('warn',vs<=15);if(vs<=0){clearInterval(vid);vid=null;vS.textContent='Start';vT.textContent="Time's up"}},1000)};
+document.getElementById('vReset').onclick=resetV;
+})();
+</script>
+</body></html>

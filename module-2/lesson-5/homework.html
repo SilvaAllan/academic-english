@@ -1,0 +1,202 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"></head><body>
+<title>Homework: How Do We Really Learn?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: a single study sheet; Tomás's study folder is the shared context, tasks follow it */
+:root{--paper:#F4F6F9;--card:#FFFFFF;--ink:#16203A;--muted:#566079;--line:#D9DFE9;--hl:#F6CB45;--hl-soft:#FCEFC0;--teal:#1E7568;--teal-soft:#DCEFEB;--wrong:#B93C26;--wrong-soft:#F8E1DB;
+--display:"Young Serif",Georgia,serif;--body:"Figtree",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--paper:#0F1420;--card:#171E2E;--ink:#E7EBF4;--muted:#9BA4BA;--line:#2A3349;--hl:#E9BC36;--hl-soft:#3A3218;--teal:#58B9A9;--teal-soft:#16302C;--wrong:#E6765F;--wrong-soft:#3A1F1A;color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#0F1420;--card:#171E2E;--ink:#E7EBF4;--muted:#9BA4BA;--line:#2A3349;--hl:#E9BC36;--hl-soft:#3A3218;--teal:#58B9A9;--teal-soft:#16302C;--wrong:#E6765F;--wrong-soft:#3A1F1A;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.6}
+.wrap{max-width:780px;margin:0 auto;padding-inline:16px;padding-block:32px 64px;display:flex;flex-direction:column;gap:22px}
+h1,h2{font-family:var(--display);font-weight:400;line-height:1.2;text-wrap:balance;margin:0}
+h1{font-size:clamp(30px,5vw,42px)} h2{font-size:22px}
+p{margin:0}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);margin:0 0 6px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;display:flex;flex-direction:column;gap:12px}
+.post{border-left:4px solid var(--hl)}
+.post .by{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.item{display:flex;flex-direction:column;gap:6px;padding-top:10px;border-top:1px solid var(--line)}
+.item .wrongq{font-style:italic;color:var(--muted)}
+.n{font-family:var(--mono);font-size:12px;color:var(--muted);margin-right:6px}
+input[type=text],textarea{width:100%;font:inherit;font-size:15px;border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:var(--paper);color:var(--ink)}
+input.ok{border-color:var(--teal);background:var(--teal-soft)} input.no{border-color:var(--wrong);background:var(--wrong-soft)}
+.fb{font-size:14px;min-height:1.2em}.fb.ok{color:var(--teal)}.fb.no{color:var(--wrong)}
+.btn{font:inherit;cursor:pointer;border:1px solid var(--ink);background:var(--ink);color:var(--paper);border-radius:999px;padding:8px 18px;font-weight:600;font-size:15px}
+.btn.ghost{background:transparent;color:var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.build{min-height:42px;border:1px dashed var(--line);border-radius:8px;padding:6px;display:flex;flex-wrap:wrap;gap:6px;background:var(--paper)}
+.tiles{display:flex;flex-wrap:wrap;gap:6px}
+.tile{font:inherit;font-size:15px;cursor:pointer;border:1px solid var(--ink);background:var(--card);color:var(--ink);border-radius:6px;padding:3px 10px}
+.tile.used{visibility:hidden}
+.score{font-family:var(--mono);font-size:14px;color:var(--muted)}
+.checklist{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:6px}
+.checklist label{display:flex;gap:10px;cursor:pointer}
+.checklist input{margin-top:5px;width:18px;height:18px;accent-color:var(--teal)}
+.profile{line-height:2.1}
+select{font:inherit;font-size:15px;border:1px solid var(--line);border-radius:6px;padding:2px 6px;background:var(--paper);color:var(--ink);max-width:100%}
+select.ok{border-color:var(--teal);background:var(--teal-soft)} select.no{border-color:var(--wrong);background:var(--wrong-soft)}
+select:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
+.tip{background:var(--hl-soft);border:1px solid var(--hl);border-radius:12px;padding:18px 20px;display:flex;flex-direction:column;gap:10px}
+.aaa{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px}
+.aaa div{background:var(--card);border-radius:8px;padding:10px 12px}
+.aaa b{font-family:var(--display);font-size:20px;font-weight:400;display:block}
+.btn:focus-visible,.tile:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
+.lit{line-height:2.1}
+.tt{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px}
+.tt div{background:var(--card);border-radius:8px;padding:10px 12px}
+.tt b{font-family:var(--display);font-size:18px;font-weight:400;display:block}
+.model{font-size:14px;color:var(--teal);display:none}.show-models .model{display:block}
+.task{font-size:13px;font-family:var(--mono);color:var(--teal)}
+@media print{.noprint{display:none!important}body{background:#fff}.card,.tip{break-inside:avoid}.wrap{padding-block:0}}
+.pgap{display:inline-block;min-width:110px;border-bottom:1px solid var(--ink);margin:0 3px}
+.popts{font-size:13px;color:var(--muted)}
+.wordbox{border:1px dashed var(--line);border-radius:8px;padding:8px 12px;font-size:14px}
+</style>
+<div class="wrap">
+<header>
+  <p class="eyebrow">Homework · Module 2 · Lesson 5 · about 40 minutes</p>
+  <h1>How Do We Really Learn?</h1>
+  <p class="row noprint" style="margin-top:10px"><a class="btn ghost" href="homework.pdf" download style="text-decoration:none">Download PDF</a></p>
+</header>
+
+<section class="card post">
+  <p class="by">Tomás's study folder · exam season</p>
+  <p><b>Tomás Rivera</b> is a second-year nursing student in Valencia. In four weeks he has two big exams: anatomy and pharmacology. Last semester he crammed for every exam and failed pharmacology. This time he wants to study smarter. Everything in this homework comes from Tomás's folder: a message from his tutor, his review of three study apps, a summary of a study he read, his messages to friends and a post for the student forum.</p>
+</section>
+
+<section class="card" id="partV">
+  <p class="eyebrow">Part 1 · Vocabulary in context</p>
+  <h2>A message from Tomás's personal tutor. Complete it.</h2>
+  <div class="profile" id="vprof">
+    Hi Tomás, I'm sorry about pharmacology. Remember that one bad result is just a <select data-gap="a setback"></select>, not the end of the story. This time, please don't <select data-gap="cram"></select> the night before! It's a common <select data-gap="misconception"></select> that long nights show you're working hard. In fact, students who study a little every day usually <select data-gap="outperform"></select> students who study all night. The most <select data-gap="effective"></select> plan is simple: after each lecture, close your notes and try to <select data-gap="retrieve"></select> the key ideas. It may sound <select data-gap="counterintuitive"></select>, because it's harder than reading, but you'll <select data-gap="retain"></select> much more. Flashcards are a great <select data-gap="evidence-based"></select> tool for drug names. Think about the <select data-gap="long-term"></select> benefits, too: you'll need this knowledge on the hospital ward, not just in the exam. Small daily wins will <select data-gap="boost"></select> your confidence. You can do this! Dr Navarro
+  </div>
+  <div class="row noprint"><button class="btn" id="checkV">Check</button><span class="score" id="scoreV"></span></div>
+  <p style="font-size:13px;color:var(--muted)">One word in the list is extra. One word is from Module 1.</p>
+</section>
+
+<section class="card" id="partB">
+  <p class="eyebrow">Part 2 · Comparatives and superlatives</p>
+  <h2>Tomás tested three flashcard apps for one week. Read his notes, then choose the right words in his review.</h2>
+  <div class="tbl" style="overflow-x:auto">
+    <table style="border-collapse:collapse;width:100%;font-size:15px">
+      <thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:1px solid var(--line)">App</th><th style="text-align:left;padding:6px 8px;border-bottom:1px solid var(--line)">Price / month</th><th style="text-align:left;padding:6px 8px;border-bottom:1px solid var(--line)">Ready-made nursing cards</th><th style="text-align:left;padding:6px 8px;border-bottom:1px solid var(--line)">Easy to use? (1–5)</th><th style="text-align:left;padding:6px 8px;border-bottom:1px solid var(--line)">Spaced review?</th></tr></thead>
+      <tbody>
+        <tr><td style="padding:6px 8px;border-bottom:1px solid var(--line)">CardBox</td><td style="padding:6px 8px;border-bottom:1px solid var(--line)">free</td><td style="padding:6px 8px;border-bottom:1px solid var(--line)">200</td><td style="padding:6px 8px;border-bottom:1px solid var(--line)">3</td><td style="padding:6px 8px;border-bottom:1px solid var(--line)">no</td></tr>
+        <tr><td style="padding:6px 8px;border-bottom:1px solid var(--line)">MemoNurse</td><td style="padding:6px 8px;border-bottom:1px solid var(--line)">€6</td><td style="padding:6px 8px;border-bottom:1px solid var(--line)">3,000</td><td style="padding:6px 8px;border-bottom:1px solid var(--line)">5</td><td style="padding:6px 8px;border-bottom:1px solid var(--line)">yes</td></tr>
+        <tr><td style="padding:6px 8px">Recallr</td><td style="padding:6px 8px">€4</td><td style="padding:6px 8px">1,200</td><td style="padding:6px 8px">4</td><td style="padding:6px 8px">yes</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="lit sel">
+    CardBox is the <select data-ans="cheapest" data-opts="cheapest|most cheap|cheaper"></select> of the three apps, because it's free. But it has <select data-ans="fewer" data-opts="fewer|less|least"></select> ready-made cards than the others, and it isn't as easy to use <select data-ans="as" data-opts="as|than|like"></select> MemoNurse. MemoNurse is <select data-ans="more expensive" data-opts="more expensive|expensiver|most expensive"></select> than Recallr, but it has <select data-ans="the most" data-opts="the most|the more|most of"></select> nursing cards: 3,000! It was also the <select data-ans="easiest" data-opts="easiest|most easy|easier"></select> app to use. Recallr is <select data-ans="better" data-opts="better|more good|best"></select> than CardBox because it has spaced review, but it's <select data-ans="less" data-opts="less|fewer|least"></select> user-friendly than MemoNurse. Overall, MemoNurse is the best app <select data-ans="for" data-opts="for|of|than"></select> nursing students, and I think it's one of the <select data-ans="most useful tools" data-opts="most useful tools|most useful tool|more useful tools"></select> I've ever paid for.
+  </div>
+  <div class="row noprint"><button class="btn" data-sel-check>Check</button><span class="score" data-sel-score></span></div>
+  <p style="font-size:13px;color:var(--muted)">The three apps are fictional.</p>
+</section>
+
+<section class="card" id="partC">
+  <p class="eyebrow">Part 3 · Read like a researcher</p>
+  <h2>Tomás read a summary of a real study. Choose the right words.</h2>
+  <div class="lit sel">
+    Karpicke and Blunt (2011) compared two ways of learning from science texts. In one group, students drew concept maps: diagrams that connect the main ideas. In the other group, students practised retrieval: they closed the text and wrote down <select data-ans="as much as" data-opts="as much as|as much than|so much as"></select> they could remember. Before the final test, most students predicted that concept mapping would be <select data-ans="more effective" data-opts="more effective|effectiver|the most effective"></select>. They were wrong. One week later, the retrieval group did <select data-ans="better" data-opts="better|best|more good"></select> on questions about facts and on questions that required students to make inferences. Perhaps the <select data-ans="most surprising" data-opts="most surprising|more surprising|surprisingest"></select> result was that retrieval practice <select data-ans="outperformed" data-opts="outperformed|outperformed to|outperformed than"></select> concept mapping even when the final test asked students to draw a concept map. In other words, students do not always know <select data-ans="which" data-opts="which|what of|that"></select> methods produce the <select data-ans="best" data-opts="best|better|most good"></select> learning.
+  </div>
+  <div class="row noprint"><button class="btn" data-sel-check>Check</button><span class="score" data-sel-score></span></div>
+  <p style="font-size:13px;color:var(--muted)">Karpicke and Blunt (2011) is a real study published in <i>Science</i>. About 200 students took part in two experiments.</p>
+  <div class="item" style="border-top:0;padding-top:0">
+    <p><b>Think about it.</b> Why do you think the students predicted the wrong answer? Write two sentences.</p>
+    <textarea rows="3" aria-label="Your answer"></textarea>
+  </div>
+</section>
+
+<section class="card" id="partA">
+  <p class="eyebrow">Part 4 · Find the mistake</p>
+  <h2>Tomás sent these messages to his friends. Each one has a mistake. Correct it.</h2>
+  <div class="item" data-ok="anatomy is easier than pharmacology"><p><span class="n">1</span><span class="wrongq">Anatomy is more easy than pharmacology.</span></p><input type="text" aria-label="Sentence 1"><span class="fb"></span><span class="model">Anatomy is easier than pharmacology.</span></div>
+  <div class="item" data-ok="flashcards are more effective than rereading"><p><span class="n">2</span><span class="wrongq">Flashcards are more effective that rereading.</span></p><input type="text" aria-label="Sentence 2"><span class="fb"></span><span class="model">Flashcards are more effective than rereading.</span></div>
+  <div class="item" data-ok="my notes are better than yours|my notes are much better than yours"><p><span class="n">3</span><span class="wrongq">My notes are more better than yours.</span></p><input type="text" aria-label="Sentence 3"><span class="fb"></span><span class="model">My notes are better than yours.</span></div>
+  <div class="item" data-ok="pharmacology is the hardest subject in the course|pharmacology is the most difficult subject in the course"><p><span class="n">4</span><span class="wrongq">Pharmacology is the hardest subject of the course.</span></p><input type="text" aria-label="Sentence 4"><span class="fb"></span><span class="model">Pharmacology is the hardest subject in the course.</span></div>
+  <div class="item" data-ok="studying in the library isn't as noisy as studying at home|studying in the library is not as noisy as studying at home"><p><span class="n">5</span><span class="wrongq">Studying in the library isn't as noisy than studying at home.</span></p><input type="text" aria-label="Sentence 5"><span class="fb"></span><span class="model">Studying in the library isn't as noisy as studying at home.</span></div>
+  <div class="item" data-ok="this is one of the most useful apps i've ever used|this is one of the most useful apps i have ever used"><p><span class="n">6</span><span class="wrongq">This is one of the most useful app I've ever used.</span></p><input type="text" aria-label="Sentence 6"><span class="fb"></span><span class="model">This is one of the most useful apps I've ever used.</span></div>
+  <div class="item" data-ok="this semester i'm making fewer mistakes|this semester i am making fewer mistakes|i'm making fewer mistakes this semester|i am making fewer mistakes this semester"><p><span class="n">7</span><span class="wrongq">This semester I'm making less mistakes.</span></p><input type="text" aria-label="Sentence 7"><span class="fb"></span><span class="model">This semester I'm making fewer mistakes.</span></div>
+  <div class="item" data-ok="dr navarro is the best tutor i've ever had|dr navarro is the best tutor i have ever had"><p><span class="n">8</span><span class="wrongq">Dr Navarro is the most good tutor I've ever had.</span></p><input type="text" aria-label="Sentence 8"><span class="fb"></span><span class="model">Dr Navarro is the best tutor I've ever had.</span></div>
+  <div class="row noprint"><button class="btn" id="checkA">Check my answers</button><button class="btn ghost" id="modelsA">Show model answers</button><span class="score" id="scoreA"></span></div>
+</section>
+
+<section class="card">
+  <p class="eyebrow">Part 5 · Your turn to write</p>
+  <h2>The student forum is collecting posts: "The best study advice I've ever received". Write yours.</h2>
+  <p>Read Tomás's post, then write your own: 100–130 words. Write about advice that really worked for you (or advice from today's lesson that you will try).</p>
+  <div class="card post" style="padding:14px 16px">
+    <p class="by">Model · Tomás Rivera · Nursing, Year 2</p>
+    <p>The best study advice I've ever received came from my tutor, after I failed pharmacology. I used to cram: I studied for ten hours the night before every exam, and I thought that was the most effective way to work. It was a big misconception. My tutor told me to study for one hour a day and to test myself with flashcards instead of rereading my notes. At first, it felt harder and slower than my old method. But after three weeks, I could retrieve drug names much faster, and I was less stressed than before. Testing yourself isn't as comfortable as rereading, but in the long term, it works better. My advice: close the book and start early.</p>
+  </div>
+  <textarea id="column" rows="7" aria-label="Your post" placeholder="The best study advice I've ever received…"></textarea>
+  <p class="score noprint" id="wc">0 words</p>
+  <ul class="checklist">
+    <li><label><input type="checkbox"><span>I used at least three comparatives with <i>than</i>.</span></label></li>
+    <li><label><input type="checkbox"><span>I used one superlative and one <i>(not) as … as</i>.</span></label></li>
+    <li><label><input type="checkbox"><span>I used at least four words from Lesson 5 (effective, retain, cram, counterintuitive…).</span></label></li>
+    <li><label><input type="checkbox"><span>I used the past simple for my story and the present perfect for experience (<i>the best… I've ever…</i>).</span></label></li>
+    <li><label><input type="checkbox"><span>I ended with one clear piece of advice.</span></label></li>
+  </ul>
+  <div class="row noprint"><button class="btn ghost" id="copyJ">Copy my text</button><span class="score" id="copyMsg"></span></div>
+  <p class="score">Send your text to your teacher.</p>
+</section>
+
+<section class="card">
+  <p class="eyebrow">Part 6 · Speak</p>
+  <h2>You're the guest on The Study Room again. Record your answer to a new voicemail.</h2>
+  <div class="card post" style="padding:14px 16px">
+    <p class="by">Voicemail · Kenji, accounting student, Osaka</p>
+    <p style="font-family:var(--display);font-size:20px;line-height:1.35">"I study with music on, and I usually have my phone next to me. My friend says I should study in silence. Is she right? What's the best way to concentrate?"</p>
+  </div>
+  <p>Plan for two minutes with notes only, then record a 90-second answer. Listen to your recording and tick the list. Send it to your teacher.</p>
+  <ul class="checklist">
+    <li><label><input type="checkbox"><span>I started like Sam: "Thanks, Hannah. And Kenji, …"</span></label></li>
+    <li><label><input type="checkbox"><span>I compared at least two options with comparatives and <i>(not) as … as</i>.</span></label></li>
+    <li><label><input type="checkbox"><span>I said <i>than</i> and <i>as</i> as weak forms: /ðən/, /əz/.</span></label></li>
+    <li><label><input type="checkbox"><span>I gave my opinion as an opinion (<i>I think… · In my experience…</i>), not as a research finding.</span></label></li>
+    <li><label><input type="checkbox"><span>My answer is between 1:15 and 1:45.</span></label></li>
+  </ul>
+</section>
+
+<section class="tip">
+  <p class="eyebrow">Tip of the week</p>
+  <h2>Review new words on day 1, day 3 and day 7</h2>
+  <p>You now know two of the most effective techniques: testing yourself and spreading out your study. Put them together for vocabulary. Write each new word on a card, with a sentence from the lesson on the back and the word missing. Then don't reread the cards: <b>test yourself</b>. Look at the sentence, say the word, then turn the card over to check.</p>
+  <div class="tt">
+    <div><b>Day 1</b>The day after class: test yourself on all ten words from Lesson 5.</div>
+    <div><b>Day 3</b>Test yourself again. Put the cards you got wrong in a separate pile.</div>
+    <div><b>Day 7</b>Test yourself on everything. Practise the "wrong" pile once more before the next class.</div>
+  </div>
+  <p>It will feel harder than rereading a word list. That's the point: the effort is what helps you retain the words.</p>
+</section>
+</div>
+
+<script>
+(function(){
+const shuffle=a=>{for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a};
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[’‘]/g,"'").replace(/[^a-z0-9' ]/g,' ').replace(/\s+/g,' ').trim();
+const vg=[...document.querySelectorAll('#vprof select')];const vo=vg.map(g=>g.dataset.gap).concat(['resilience']).sort((a,b)=>a.localeCompare(b));
+vg.forEach(g=>{g.innerHTML='<option value="">……</option>'+vo.map(o=>`<option>${o}</option>`).join('');g.setAttribute('aria-label','Gap')});
+document.getElementById('checkV').onclick=()=>{let r=0;vg.forEach(g=>{const ok=g.value===g.dataset.gap;if(ok)r++;g.className=g.value?(ok?'ok':'no'):''});document.getElementById('scoreV').textContent=`${r} / ${vg.length}`};
+document.querySelectorAll('select[data-opts]').forEach(s=>{s.innerHTML='<option value="">……</option>'+shuffle(s.dataset.opts.split('|')).map(o=>`<option>${o}</option>`).join('');s.setAttribute('aria-label','Choose the words')});
+document.querySelectorAll('[data-sel-check]').forEach(b=>b.onclick=()=>{const p=b.closest('.card'),ss=[...p.querySelectorAll('select[data-ans]')];let r=0;ss.forEach(s=>{const ok=s.value===s.dataset.ans;if(ok)r++;s.className=s.value?(ok?'ok':'no'):''});p.querySelector('[data-sel-score]').textContent=`${r} / ${ss.length}`});
+document.getElementById('checkA').onclick=()=>{
+  const items=[...document.querySelectorAll('#partA .item')];let r=0;
+  items.forEach(it=>{const inp=it.querySelector('input'),fb=it.querySelector('.fb');const oks=it.dataset.ok.split('|');
+    if(!inp.value.trim()){inp.className='';fb.className='fb';fb.textContent='';return}
+    const ok=oks.includes(norm(inp.value));if(ok)r++;inp.className=ok?'ok':'no';fb.className='fb '+(ok?'ok':'no');
+    fb.textContent=ok?'Correct.':'Not yet. Check the form, the word after it (than / as / in) and the noun.';});
+  document.getElementById('scoreA').textContent=`${r} / ${items.length}`;
+};
+document.getElementById('modelsA').onclick=e=>{const p=document.getElementById('partA');p.classList.toggle('show-models');e.target.textContent=p.classList.contains('show-models')?'Hide model answers':'Show model answers'};
+const j=document.getElementById('column'),wc=document.getElementById('wc');
+j.oninput=()=>{const n=(j.value.trim().match(/\S+/g)||[]).length;wc.textContent=n+' words'+(n>=100&&n<=130?' · good length':'')};
+document.getElementById('copyJ').onclick=async()=>{const m=document.getElementById('copyMsg');
+  try{await navigator.clipboard.writeText(j.value);m.textContent='Copied.'}catch(e){j.focus();j.select();m.textContent='Text selected. Press Ctrl+C or Cmd+C to copy.'}};
+})();
+</script>
+</body></html>
