@@ -1,0 +1,898 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"></head><body>
+<title>More School, Better Results?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: one slide at a time, like a projected deck; highlighter-yellow marks what to notice */
+:root{
+  --paper:#F4F6F9; --card:#FFFFFF; --ink:#16203A; --muted:#566079; --line:#D9DFE9;
+  --hl:#F6CB45; --hl-soft:#FCEFC0; --teal:#1E7568; --teal-soft:#DCEFEB; --wrong:#B93C26; --wrong-soft:#F8E1DB;
+  --display:"Young Serif", Georgia, serif; --body:"Figtree", system-ui, sans-serif; --mono:"JetBrains Mono", ui-monospace, monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#0F1420; --card:#171E2E; --ink:#E7EBF4; --muted:#9BA4BA; --line:#2A3349;
+  --hl:#E9BC36; --hl-soft:#3A3218; --teal:#58B9A9; --teal-soft:#16302C; --wrong:#E6765F; --wrong-soft:#3A1F1A; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#0F1420; --card:#171E2E; --ink:#E7EBF4; --muted:#9BA4BA; --line:#2A3349;
+  --hl:#E9BC36; --hl-soft:#3A3218; --teal:#58B9A9; --teal-soft:#16302C; --wrong:#E6765F; --wrong-soft:#3A1F1A; color-scheme:dark}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55;display:flex;flex-direction:column}
+.top{display:flex;align-items:center;gap:12px;padding:10px 16px;border-bottom:1px solid var(--line);background:var(--card);position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
+.top .tag{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.top .name{font-family:var(--display);font-size:17px}
+.top .count{margin-left:auto;font-family:var(--mono);font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.bar{height:3px;background:var(--line)}.bar i{display:block;height:100%;background:var(--hl);width:0;transition:width .3s}
+main{flex:1;padding-block:28px 110px;padding-inline:16px;width:100%;max-width:1000px;margin:0 auto}
+.slide{display:none}.slide.on{display:block;animation:in .35s ease}
+@keyframes in{from{opacity:.4;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.slide.on{animation:none}}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);margin:0 0 6px}
+h1,h2{font-family:var(--display);font-weight:400;line-height:1.15;text-wrap:balance;margin:0 0 14px}
+h1{font-size:clamp(38px,7vw,68px)} h2{font-size:clamp(26px,4vw,38px)}
+h3{font-size:18px;margin:0 0 8px}
+p{margin:0 0 12px;max-width:68ch}
+.lead{font-size:20px;color:var(--muted)}
+mark{background:var(--hl-soft);color:inherit;padding:0 3px;border-radius:3px;box-shadow:inset 0 -2px 0 var(--hl)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:18px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px}
+.grid2>*,.grid3>*{min-width:0}
+.stack{display:flex;flex-direction:column;gap:14px}
+ol.prompts{margin:0;padding-left:1.3em;display:flex;flex-direction:column;gap:10px;font-size:19px}
+button{font:inherit;cursor:pointer}
+.btn{border:1px solid var(--ink);background:var(--ink);color:var(--paper);border-radius:999px;padding:9px 18px;font-weight:600;font-size:15px}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn:disabled{opacity:.4;cursor:default}
+.btn:focus-visible,.opt:focus-visible,.chip:focus-visible,.tile:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,.bin:focus-visible,.flip:focus-visible,.wordbtn:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.cover{display:grid;gap:22px;padding-top:4vh}
+.cover .meta{display:flex;flex-wrap:wrap;gap:8px}
+.pill{font-family:var(--mono);font-size:12px;border:1px solid var(--line);border-radius:999px;padding:4px 10px;color:var(--muted);background:var(--card)}
+.spin-card{min-height:150px;display:flex;align-items:center;justify-content:center;text-align:center;font-family:var(--display);font-size:clamp(22px,3.4vw,30px);line-height:1.25;padding:24px}
+.spin-card.rolling{color:var(--muted)}
+/* article */
+.article{font-family:var(--body);font-size:17px;line-height:1.7}
+.article h3{font-family:var(--display);font-weight:400;font-size:24px;line-height:1.2;margin-bottom:4px}
+.article .src{font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:.03em;margin-bottom:14px}
+.article p{margin-bottom:12px}
+.article .pn{font-family:var(--mono);font-size:11px;color:var(--muted);margin-right:6px}
+/* dialogue */
+.dialogue{display:flex;flex-direction:column;gap:4px;font-size:16px}
+.line{display:grid;grid-template-columns:70px 1fr;gap:10px;padding:5px 8px;border-radius:8px}
+.line b{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;padding-top:3px}
+.line.m b{color:var(--teal)} .line.d b{color:var(--muted)}
+.line.speaking{background:var(--hl-soft)}
+.context{font-style:italic;color:var(--muted)}
+/* quiz */
+.item{display:flex;flex-direction:column;gap:8px;padding:12px 0;border-top:1px solid var(--line)}
+.item:first-child{border-top:0;padding-top:0}
+.item .q{font-weight:500}
+.n{font-family:var(--mono);font-size:12px;color:var(--muted);margin-right:6px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:8px;padding:6px 12px;font-size:15px;text-align:left}
+.opt.right{background:var(--teal-soft);border-color:var(--teal)}
+.opt.wrong{background:var(--wrong-soft);border-color:var(--wrong)}
+.fb{font-size:14px;min-height:1.2em}.fb.ok{color:var(--teal)}.fb.no{color:var(--wrong)}
+.build{min-height:44px;border:1px dashed var(--line);border-radius:8px;padding:6px;display:flex;flex-wrap:wrap;gap:6px;background:var(--paper)}
+.tiles{display:flex;flex-wrap:wrap;gap:6px}
+.tile{border:1px solid var(--ink);background:var(--card);color:var(--ink);border-radius:6px;padding:4px 10px;font-size:15px}
+.tile.used{visibility:hidden}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:6px 10px;font-size:15px;text-align:left}
+.chip.sel{border-color:var(--ink);box-shadow:0 0 0 2px var(--hl)}
+.chip.right{border-color:var(--teal);background:var(--teal-soft)} .chip.wrong{border-color:var(--wrong);background:var(--wrong-soft)}
+.bins{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px}
+.bin{border:2px dashed var(--line);border-radius:12px;padding:12px;min-height:130px;background:var(--card);text-align:left;color:var(--ink);display:flex;flex-direction:column;gap:8px}
+.bin h4{margin:0;font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.bin .chips{flex-direction:column}
+details.reveal{border:1px solid var(--line);border-radius:10px;background:var(--card)}
+details.reveal summary{cursor:pointer;padding:12px 16px;font-weight:600;list-style:none}
+details.reveal summary::-webkit-details-marker{display:none}
+details.reveal summary::after{content:"Show";float:right;font-family:var(--mono);font-size:12px;color:var(--teal);padding-top:3px}
+details.reveal[open] summary::after{content:"Hide"}
+details.reveal .body{padding:0 16px 14px}
+.formula{display:flex;flex-wrap:wrap;gap:6px}
+.formula span{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 12px;text-align:center;min-width:90px}
+.formula span small{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:500}
+.into{font-size:21px;font-family:var(--display)}
+.into em{font-style:normal;color:var(--teal)}
+input[type=text],textarea{width:100%;font:inherit;font-size:15px;border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:var(--paper);color:var(--ink)}
+select{font:inherit;font-size:15px;border:1px solid var(--line);border-radius:6px;padding:2px 6px;background:var(--paper);color:var(--ink);max-width:100%}
+select.ok{border-color:var(--teal);background:var(--teal-soft)} select.no{border-color:var(--wrong);background:var(--wrong-soft)}
+.profile{font-size:17px;line-height:2.1}
+.model{font-size:14px;color:var(--teal);display:none}.show-models .model{display:block}
+.flip{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:14px;min-height:110px;text-align:left;color:var(--ink);display:flex;flex-direction:column;gap:6px}
+.flip .w{font-family:var(--display);font-size:20px}
+.flip .back{display:none;font-size:14px;color:var(--muted)}
+.flip.on .back{display:block}
+.flip .hint{font-family:var(--mono);font-size:11px;color:var(--muted);margin-top:auto}
+/* challenge */
+.challenge{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:18px}
+.challenge>*{min-width:0}
+.words3{display:flex;flex-wrap:wrap;gap:10px}
+.wordbtn{border:2px solid var(--ink);background:var(--card);color:var(--ink);border-radius:10px;padding:10px 14px;font-family:var(--display);font-size:20px}
+.wordbtn.used{background:var(--teal-soft);border-color:var(--teal);text-decoration:line-through;text-decoration-color:var(--teal)}
+.bank{display:flex;flex-wrap:wrap;gap:6px}
+.bank span{font-family:var(--mono);font-size:12px;border:1px solid var(--line);border-radius:999px;padding:3px 9px;color:var(--muted)}
+.role{border:2px solid var(--ink);border-radius:14px;background:var(--card);padding:20px;display:flex;flex-direction:column;gap:6px;min-height:200px}
+.role .who{font-family:var(--display);font-size:28px}
+.role dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:6px 0 0;font-size:15px}
+.role dt{font-family:var(--mono);font-size:11px;text-transform:uppercase;color:var(--muted);padding-top:3px}
+.role dd{margin:0}
+.timer{font-family:var(--mono);font-size:40px;font-variant-numeric:tabular-nums}
+.checklist{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px}
+.checklist label{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+.checklist input{margin-top:5px;width:18px;height:18px;accent-color:var(--teal);flex:none}
+.score{font-family:var(--mono);font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+.big{font-family:var(--display);font-size:34px}
+.nav{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:space-between;gap:10px;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));background:var(--card);border-top:1px solid var(--line);z-index:5}
+.nav .mid{font-family:var(--mono);font-size:12px;color:var(--muted);align-self:center;text-align:center;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;min-width:0}
+.talk{display:flex;flex-direction:column;gap:2px;font-size:16px;line-height:1.65}
+.talk p{max-width:none;margin:0;padding:6px 10px;border-radius:8px}
+.talk p.speaking{background:var(--hl-soft)}
+.talk .pn{font-family:var(--mono);font-size:11px;color:var(--muted);margin-right:6px}
+.talk.scroll{max-height:62vh;overflow-y:auto}
+.stage-card{display:flex;align-items:center;gap:14px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.stage-card .art{width:56px;height:56px;border-radius:50%;background:var(--ink);color:var(--hl);display:flex;align-items:center;justify-content:center;font-family:var(--display);font-size:20px;flex:none}
+.stage-card .t{font-weight:600}.stage-card .s{font-family:var(--mono);font-size:11px;color:var(--muted)}
+.bio{line-height:2.1}
+.focus{background:var(--hl-soft);box-shadow:inset 0 -2px 0 var(--hl);border-radius:3px;padding:0 3px}
+.frame{font-family:var(--mono);font-size:14px;background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:8px 12px;line-height:1.7}
+.answer{border:1px solid var(--line);border-radius:10px;background:var(--card);padding:10px 14px;display:none}
+.answer.on{display:block}
+.mythcard{border:2px solid var(--ink);border-radius:14px;background:var(--card);padding:20px;display:flex;flex-direction:column;gap:10px;min-height:220px}
+.mythcard .myth{font-family:var(--display);font-size:clamp(20px,3vw,26px);line-height:1.3}
+.mythcard .ev{display:none;border-top:1px solid var(--line);padding-top:10px;font-size:15px}
+.mythcard.open .ev{display:block}
+.mythcard .tag{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--wrong)}
+.mythcard.open .tag{color:var(--teal)}
+.bld{display:flex;flex-direction:column;gap:8px;padding:12px 0;border-top:1px solid var(--line)}
+.bld:first-of-type{border-top:0;padding-top:0}
+.build .tile{visibility:visible}
+.interview{line-height:2.2}
+.interview .q{font-weight:600;color:var(--teal);display:block;margin-top:8px;line-height:1.5}
+.interview .q:first-child{margin-top:0}
+/* Lesson 4 additions: Asch flash cards, infographic, quiz show board, talk planner, rubric */
+.flash{min-height:150px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;padding:20px;text-align:center}
+.flash span{font-family:var(--display);font-size:clamp(20px,3vw,28px);opacity:0;transition:opacity .25s}
+.flash span.in{opacity:1}
+.rate{display:flex;align-items:center;gap:12px}
+.rate input[type=range]{flex:1;accent-color:var(--teal)}
+.rate output{font-family:var(--mono);font-size:22px;min-width:2ch;text-align:right}
+.ig{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr));gap:14px}
+.ig>*{min-width:0}
+.igcard{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;display:flex;flex-direction:column;gap:6px;position:relative}
+.igcard .stat{font-family:var(--display);font-size:clamp(30px,4.5vw,44px);line-height:1;color:var(--teal)}
+.igcard .ref{font-family:var(--mono);font-size:11px;color:var(--muted)}
+.igcard p{font-size:15px;margin:0}
+.igcard.warn{border:2px solid var(--wrong)}
+.igcard.warn .stat{color:var(--wrong)}
+.igcard.tips{grid-column:1/-1;background:var(--hl-soft);border-color:var(--hl)}
+.igcard.tips ul{margin:0;padding-left:1.2em;columns:2 260px;column-gap:28px;font-size:15px}
+.igcard.tips li{margin-bottom:6px;break-inside:avoid}
+.board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.board .cat{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);text-align:center;padding:6px 2px}
+.board button.val{border:2px solid var(--ink);background:var(--ink);color:var(--hl);border-radius:10px;padding:14px 4px;font-family:var(--display);font-size:24px}
+.board button.val.done{background:var(--card);color:var(--line);border-color:var(--line)}
+.board button.val:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
+.qs-card{min-height:170px;display:flex;flex-direction:column;justify-content:center;gap:10px}
+.qs-card .task{font-family:var(--display);font-size:clamp(20px,3vw,26px);line-height:1.3}
+.planner td:first-child{width:150px}
+.planner .tm{font-family:var(--mono);font-size:11px;color:var(--muted);display:block}
+.rubric{display:flex;flex-direction:column;gap:8px}
+.rubric .crit{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;border-top:1px solid var(--line);padding-top:8px}
+.rubric .crit:first-child{border-top:0;padding-top:0}
+.rubric .crit small{display:block;color:var(--muted);font-size:13px}
+.rubric .pts{display:flex;gap:4px}
+.rubric .pts button{width:36px;height:36px;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:8px;font-family:var(--mono)}
+.rubric .pts button.sel{background:var(--teal);border-color:var(--teal);color:var(--paper)}
+.rubric .pts button:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
+.timer.warn{color:var(--wrong)}
+.stagecue{font-family:var(--mono);font-size:13px;color:var(--teal)}
+.chunk{font-size:20px;line-height:1.9}
+.chunk .p1{color:var(--muted);padding:0 4px}
+.chunk .p2{color:var(--wrong);padding:0 4px;font-weight:700}
+.chunk b{background:var(--hl-soft);box-shadow:inset 0 -2px 0 var(--hl);font-weight:600;padding:0 2px;border-radius:3px}
+.conf{line-height:2.2}
+/* Lesson 5 additions: ranking game, evidence table, bar chart, technique duel, listener card */
+.rankpool{display:flex;flex-direction:column;gap:8px}
+.rankbtn{border:1px solid var(--ink);background:var(--card);color:var(--ink);border-radius:10px;padding:10px 14px;text-align:left;font-size:16px}
+.rankbtn small{display:block;color:var(--muted);font-size:13px}
+.rankbtn.used{opacity:.35}
+.rankbtn:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
+ol.ranked{margin:0;padding-left:1.6em;display:flex;flex-direction:column;gap:8px;font-size:18px;min-height:200px}
+ol.ranked li::marker{font-family:var(--mono);color:var(--teal)}
+.badge{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:3px 9px;white-space:nowrap}
+.badge.hi{background:var(--teal-soft);color:var(--teal);border:1px solid var(--teal)}
+.badge.mid{background:var(--hl-soft);color:var(--ink);border:1px solid var(--hl)}
+.badge.lo{background:var(--wrong-soft);color:var(--wrong);border:1px solid var(--wrong)}
+.ev td:nth-child(3){font-family:var(--mono);font-size:14px;color:var(--muted);text-align:center}
+.line{grid-template-columns:78px 1fr}
+.line p{margin:0;max-width:none}
+.line.h b{color:var(--teal)} .line.s b{color:var(--wrong)}
+.dialogue.scroll{max-height:62vh;overflow-y:auto}
+.chart{display:flex;flex-direction:column;gap:14px}
+.chart .grp h4{margin:0 0 6px;font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:500}
+.barrow{display:grid;grid-template-columns:120px 1fr 52px;gap:10px;align-items:center;font-size:15px;margin-bottom:6px}
+.barrow .track{height:22px;background:var(--paper);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.barrow .fill{height:100%;background:var(--teal)}
+.barrow .fill.alt{background:var(--hl)}
+.barrow .v{font-family:var(--mono);font-size:14px;text-align:right}
+.duel{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:stretch}
+.duel .side{border:2px solid var(--ink);border-radius:14px;background:var(--card);padding:18px;font-family:var(--display);font-size:clamp(20px,3vw,26px);line-height:1.25;display:flex;align-items:center;justify-content:center;text-align:center;min-height:120px}
+.duel .vs{align-self:center;font-family:var(--mono);font-size:14px;color:var(--muted)}
+.duel .side.you{box-shadow:0 0 0 3px var(--hl)}
+@media (max-width:560px){.duel{grid-template-columns:1fr}.duel .vs{text-align:center}}
+.ptsrow{display:flex;flex-wrap:wrap;gap:6px}
+.ptsrow button{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:8px;padding:6px 10px;font-size:14px}
+.ptsrow button:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
+.voicemail{border-left:4px solid var(--hl)}
+.voicemail .from{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.voicemail .msg{font-family:var(--display);font-size:clamp(19px,2.8vw,24px);line-height:1.35}
+/* Lesson 6 */
+#guessBox select{align-self:flex-start;padding:6px 10px}
+.yourguess{font-family:var(--mono);font-size:12px;color:var(--muted)}
+</style>
+
+<header class="top">
+  <span class="tag">Module 2 · Lesson 6</span>
+  <span class="name">More School, Better Results?</span>
+  <span class="count" id="count">1 / 19</span>
+</header>
+<div class="bar"><i id="prog"></i></div>
+
+<main id="deck">
+
+<!-- 1 -->
+<section class="slide" data-label="Welcome">
+  <div class="cover">
+    <p class="eyebrow">Academic English &amp; Conversation · Module 2 · Learning &amp; Education</p>
+    <h1>More School, <mark>Better</mark> Results?</h1>
+    <p class="lead">Today you will explore four school systems, practise reading fast, listen to two exchange students, learn to say how big a difference is, and advise a minister of education.</p>
+    <div class="meta"><span class="pill">Skimming &amp; scanning</span><span class="pill">Real data</span><span class="pill">The more…, the more…</span><span class="pill">Chain Reaction</span><span class="pill">Advise the minister</span></div>
+  </div>
+</section>
+
+<!-- 2 -->
+<section class="slide" data-label="Warm-up: guess the country">
+  <p class="eyebrow">Warm-up · Guess the country</p>
+  <h2>Brazil, Finland, Singapore or South Korea? Make your guesses.</h2>
+  <div class="grid2">
+    <div class="panel" id="guessBox">
+      <div class="item"><div class="q"><span class="n">1</span>Children start compulsory school at seven.</div><select></select></div>
+      <div class="item"><div class="q"><span class="n">2</span>About three in four students have private classes outside school.</div><select></select></div>
+      <div class="item"><div class="q"><span class="n">3</span>Children take an important national exam when they are about twelve.</div><select></select></div>
+      <div class="item"><div class="q"><span class="n">4</span>Children have to go to school from the age of four.</div><select></select></div>
+      <div class="item"><div class="q"><span class="n">5</span>Its maths score has fallen by almost 80 points since 2006.</div><select></select></div>
+      <p style="font-size:15px;color:var(--muted);margin:10px 0 0">Some countries may appear more than once. You'll check your guesses in the article.</p>
+    </div>
+    <div class="panel">
+      <h3>Let's talk</h3>
+      <ol class="prompts">
+        <li>How many hours a day did you spend at school as a child? Was it enough?</li>
+        <li>What did your school do really well? What was missing?</li>
+        <li>If you could study in another country for one year, where would you go? Why?</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- 3 -->
+<section class="slide" data-label="Skim: the main idea">
+  <p class="eyebrow">Read · Skimming</p>
+  <h2>You have 90 seconds. Don't read every word: find the main idea.</h2>
+  <div class="grid2">
+    <div class="panel article" id="article">
+      <h3>More School, Better Results?</h3>
+      <p class="src">Article written for this course · data: PISA 2022 and 2025, national statistics</p>
+      <p><span class="pn">1</span>The PISA tests compare the maths, reading and science skills of 15-year-olds around the world. Every time the results are published, politicians ask the same question: what are the best schools doing differently? The answer is far more complicated than a ranking.</p>
+      <p><span class="pn">2</span>In <b>Singapore</b>, children take an important national exam at the end of primary school, when they are about twelve. The results help to decide which secondary school they can attend. In one sense, the system works: in PISA 2025, Singapore scored 563 in maths, exactly 100 points above the OECD average. But critics say that the earlier you test children, the earlier they start to worry.</p>
+      <p><span class="pn">3</span><b>South Korea</b> also did very well, with 522 points, but school is only part of the story. In 2025, about 76% of students had some form of private tutoring, often in evening schools called <i>hagwons</i>. The more other families spend, the more parents feel they have to spend to keep up with them. Richer families are much more likely to pay for these classes, which makes it harder to narrow the gap between rich and poor students.</p>
+      <p><span class="pn">4</span><b>Finland</b> took a different road. Compulsory school starts at seven, considerably later than in many countries, and there are no national standardised tests in the nine years of basic education. Instead, teachers assess their own students. Most teachers need a master's degree, and they have a lot of autonomy in the classroom. For years, Finland was the star of Europe. However, its maths score fell from 548 in 2006 to 469 in 2025, only slightly higher than the OECD average.</p>
+      <p><span class="pn">5</span>In <b>Brazil</b>, school is compulsory from the age of four to seventeen, so children start much earlier than in Finland. But many of them are at school for only four or five hours a day, and the country's maths score, 377, was far lower than the average.</p>
+      <p><span class="pn">6</span>So, is more always better? Not exactly. In PISA 2022, school systems where more students did up to two hours of homework a day tended to get higher maths scores. Systems where students typically did three hours or more tended to get lower ones. Every system is a trade-off between results, fairness and well-being. Perhaps the best question isn't "Who is number one?" but "What do our students need to thrive?"</p>
+    </div>
+    <div class="stack">
+      <div class="panel stack">
+        <div class="row" style="justify-content:space-between"><span class="timer" id="skT">1:30</span><button class="btn ghost" id="skS">Start timer</button></div>
+        <p style="font-size:15px;color:var(--muted);margin:0"><b>How to skim:</b> read the title, the first sentence of each paragraph and the last paragraph. Skip the numbers and the words you don't know.</p>
+      </div>
+      <div class="panel" data-quiz>
+        <h3>What is the writer's main message?</h3>
+        <div class="item" data-answer="c" data-why="The last paragraph says it: every system is a trade-off."><div class="opts" style="flex-direction:column">
+          <button class="opt" data-v="a">Other countries should copy Singapore, because it has the highest score of the four.</button>
+          <button class="opt" data-v="b">Children should start school later, as they do in Finland.</button>
+          <button class="opt" data-v="c">No system is perfect: each one gains something and loses something.</button>
+        </div><div class="fb"></div></div>
+      </div>
+      <div class="panel" data-quiz>
+        <h3>Which paragraph…?</h3>
+        <div class="item" data-answer="3"><div class="q">is about pressure to pay for extra classes</div><div class="opts"><button class="opt" data-v="2">2</button><button class="opt" data-v="3">3</button><button class="opt" data-v="4">4</button><button class="opt" data-v="5">5</button></div><div class="fb"></div></div>
+        <div class="item" data-answer="4"><div class="q">describes a system with a lot of trust in teachers</div><div class="opts"><button class="opt" data-v="2">2</button><button class="opt" data-v="3">3</button><button class="opt" data-v="4">4</button><button class="opt" data-v="5">5</button></div><div class="fb"></div></div>
+        <div class="item" data-answer="6"><div class="q">says that more isn't always better</div><div class="opts"><button class="opt" data-v="1">1</button><button class="opt" data-v="2">2</button><button class="opt" data-v="5">5</button><button class="opt" data-v="6">6</button></div><div class="fb"></div></div>
+        <p class="score" data-score></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 -->
+<section class="slide" data-label="Scan: find the facts">
+  <p class="eyebrow">Read · Scanning</p>
+  <h2>Now look for specific facts. Were your guesses right?</h2>
+  <div class="grid2">
+    <div class="panel article" id="articleCopy" style="max-height:78vh;overflow-y:auto" tabindex="0" aria-label="Article"></div>
+    <div class="stack">
+      <div class="panel" data-quiz id="scanBox">
+        <h3>Which country?</h3>
+        <p style="font-size:15px;color:var(--muted)"><b>How to scan:</b> decide what you're looking for (a number, a name, an age), then move your eyes quickly until you find it.</p>
+        <p class="score" data-score></p>
+      </div>
+      <div class="panel">
+        <h3>Find the number</h3>
+        <ol class="prompts" style="font-size:17px">
+          <li>How many points above the OECD average was Singapore in maths?</li>
+          <li>How long does basic education last in Finland?</li>
+          <li>How much homework was typical in the systems with <i>lower</i> scores?</li>
+        </ol>
+        <details class="reveal" style="margin-top:12px"><summary>Answers</summary><div class="body"><p style="margin:0">1. Exactly 100 (563 and 463). · 2. Nine years. · 3. Three hours or more a day.</p></div></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 -->
+<section class="slide" data-label="Think like a researcher">
+  <p class="eyebrow">Read the data · PISA 2025</p>
+  <h2>What can this chart tell us, and what can't it tell us?</h2>
+  <div class="grid2">
+    <div class="panel chart">
+      <div class="grp"><h4>Average maths score, 15-year-olds, 2025</h4>
+        <div class="barrow"><span>Singapore</span><span class="track"><span class="fill" style="display:block;width:93.8%"></span></span><span class="v">563</span></div>
+        <div class="barrow"><span>South Korea</span><span class="track"><span class="fill" style="display:block;width:87%"></span></span><span class="v">522</span></div>
+        <div class="barrow"><span>Finland</span><span class="track"><span class="fill" style="display:block;width:78.2%"></span></span><span class="v">469</span></div>
+        <div class="barrow"><span>OECD average</span><span class="track"><span class="fill alt" style="display:block;width:77.2%"></span></span><span class="v">463</span></div>
+        <div class="barrow"><span>Brazil</span><span class="track"><span class="fill" style="display:block;width:62.8%"></span></span><span class="v">377</span></div>
+      </div>
+      <p style="font-size:13px;color:var(--muted);margin:0">Bars start at 0 and end at 600. Source: OECD, PISA 2025 Results (Volume I).</p>
+    </div>
+    <div class="panel stack">
+      <h3>Think deeper</h3>
+      <ol class="prompts" style="font-size:17px">
+        <li>South Korea has a lot of private tutoring and high scores. Does this prove that tutoring <b>causes</b> high scores? What else could explain them?</li>
+        <li>Systems with three hours of homework or more tended to score lower. Think of two possible reasons.</li>
+        <li>PISA measures maths, reading and science. What important things does it <b>not</b> measure?</li>
+        <li>Which of these four systems would be best for you? Why?</li>
+      </ol>
+      <div class="frame">X and Y are linked, but that doesn't mean X causes Y.<br>Another possible explanation is that…<br>The data don't tell us whether…</div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 -->
+<section class="slide" data-label="Vocabulary in context">
+  <p class="eyebrow">Vocabulary · Talking about school systems</p>
+  <h2>Words from the article: guess the meaning, then tap to check.</h2>
+  <p style="color:var(--muted)">Every quote is from the article. Use the context to guess before you tap.</p>
+  <div class="grid3" id="voices">
+    <button class="flip"><span>"<mark>Compulsory</mark> school starts at seven."</span><span class="back"><b>that you must do because of a law or rule</b> · compulsory education · ≠ optional</span><span class="hint">tap</span></button>
+    <button class="flip"><span>"…no national <mark>standardised tests</mark>."</span><span class="back"><b>tests that are the same for everyone, so results can be compared</b> · take a standardised test</span><span class="hint">tap</span></button>
+    <button class="flip"><span>"Teachers <mark>assess</mark> their own students."</span><span class="back"><b>judge how good someone or something is</b> · assess students / progress · assessment (n.)</span><span class="hint">tap</span></button>
+    <button class="flip"><span>"They have a lot of <mark>autonomy</mark>."</span><span class="back"><b>the freedom to make your own decisions</b> · have / give someone autonomy · autonomous (adj.)</span><span class="hint">tap</span></button>
+    <button class="flip"><span>"…some form of <mark>private tutoring</mark>."</span><span class="back"><b>paid classes outside school, alone or in a small group</b> · have private tutoring · a private tutor</span><span class="hint">tap</span></button>
+    <button class="flip"><span>"…to <mark>keep up with</mark> them."</span><span class="back"><b>stay at the same level or speed as others</b> · keep up with the class / the work · ≠ fall behind</span><span class="hint">tap</span></button>
+    <button class="flip"><span>"…harder to <mark>narrow the gap</mark>."</span><span class="back"><b>make the difference between two groups smaller</b> · narrow the gap between X and Y · ≠ widen the gap</span><span class="hint">tap</span></button>
+    <button class="flip"><span>"Every system is a <mark>trade-off</mark>."</span><span class="back"><b>a situation where you gain one thing but lose another</b> · a trade-off between X and Y</span><span class="hint">tap</span></button>
+    <button class="flip"><span>"…results, fairness and <mark>well-being</mark>."</span><span class="back"><b>the state of being healthy and happy</b> · student well-being · emotional well-being</span><span class="hint">tap</span></button>
+    <button class="flip"><span>"What do our students need to <mark>thrive</mark>?"</span><span class="back"><b>grow, develop and do very well</b> · children thrive when… · thrive in a school / under pressure</span><span class="hint">tap</span></button>
+  </div>
+  <div class="row" style="margin-top:14px"><button class="btn ghost" id="allMeanings">Show all meanings</button></div>
+  <div class="panel" style="margin-top:14px">
+    <h3>Notice</h3>
+    <p style="margin:0">Which two expressions are followed by <i>between X and Y</i>? Which word describes a rule, not a choice? Which word from Lesson 5 could replace <i>do better than</i> in "Singapore did better than Finland"?</p>
+  </div>
+</section>
+
+<!-- 7 -->
+<section class="slide" data-label="A letter to parents">
+  <p class="eyebrow">Vocabulary · A letter to parents</p>
+  <h2>A head teacher is planning some changes. Complete her letter.</h2>
+  <div class="grid2">
+    <div class="panel profile" id="vocabGaps">
+      <p class="eyebrow" style="margin:0 0 6px">Hillside School · Letter to parents</p>
+      Dear parents, next year Hillside will try something new. Students will still take the national <select data-gap="standardised test"></select> in June, because it is <select data-gap="compulsory"></select> for all schools. But during the year, teachers will <select data-gap="assess"></select> students through projects and presentations, not weekly exams. Our teachers will also have more <select data-gap="autonomy"></select>: they will choose their own books and materials. I know some of you worry that your children won't <select data-gap="keep up with"></select> students at other schools. Many families already pay for <select data-gap="private tutoring"></select>, but not everyone can afford it. That is why we will offer free study groups after class, to <select data-gap="narrow the gap"></select> between students who have help at home and students who don't. There is always a <select data-gap="trade-off"></select>: we may have less time for exam practice. But the <select data-gap="well-being"></select> of our students matters, too, and I believe children <select data-gap="thrive"></select> when they feel safe and curious. Ms Adeyemi, Head Teacher
+      <div class="row" style="margin-top:10px"><button class="btn" id="gapCheck">Check</button><span class="score" id="gapScore"></span></div>
+    </div>
+    <div class="stack">
+      <details class="reveal"><summary>Check the patterns</summary><div class="body">
+        <div class="tbl"><table><thead><tr><th>Word</th><th>Pattern</th></tr></thead><tbody>
+          <tr><td>compulsory</td><td>X is compulsory <b>for</b> someone · <i>School is compulsory until 17.</i></td></tr>
+          <tr><td>assess</td><td>assess students <b>through / on</b> something · assess<b>ment</b> (n.)</td></tr>
+          <tr><td>keep up</td><td>keep up <b>with</b> the class / the homework</td></tr>
+          <tr><td>gap</td><td>the gap <b>between</b> X <b>and</b> Y · narrow / widen the gap</td></tr>
+          <tr><td>trade-off</td><td>a trade-off <b>between</b> X <b>and</b> Y</td></tr>
+          <tr><td>thrive</td><td>no object: <i>Children thrive here.</i> (not <s>thrive the children</s>)</td></tr>
+        </tbody></table></div>
+      </div></details>
+      <div class="panel">
+        <h3>Your turn</h3>
+        <ol class="prompts" style="font-size:17px">
+          <li>Would you send your child to Hillside? Why or why not?</li>
+          <li>Which change could cause the most problems?</li>
+          <li>In what kind of environment do <b>you</b> thrive?</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 -->
+<section class="slide" data-label="School Days Wheel">
+  <p class="eyebrow">Speaking challenge · School Days Wheel</p>
+  <h2>Spin. Talk for 60 seconds and use all three words.</h2>
+  <div class="challenge">
+    <div class="panel stack">
+      <div class="big" id="chQ" aria-live="polite">Press Spin to start round 1.</div>
+      <div class="words3" id="chW"></div>
+      <p style="font-size:15px;color:var(--muted)">Tap a word when you use it correctly. Your teacher then asks one follow-up question. Answer it with a new word from the bank for a bonus point.</p>
+      <div class="row"><button class="btn" id="chDeal">Spin</button><button class="btn ghost" id="chBonus" disabled>+1 bonus</button></div>
+    </div>
+    <div class="panel stack">
+      <div class="row" style="justify-content:space-between"><span class="timer" id="chT">1:00</span><button class="btn ghost" id="chStart">Start timer</button></div>
+      <div><span class="score">Round</span> <span class="big" id="chR">0</span> <span class="score" style="margin-left:18px">Points</span> <span class="big" id="chP">0</span></div>
+      <h3>Word bank</h3>
+      <div class="bank"><span>compulsory</span><span>a standardised test</span><span>assess</span><span>autonomy</span><span>private tutoring</span><span>keep up with</span><span>narrow the gap</span><span>a trade-off</span><span>well-being</span><span>thrive</span><span>effective</span><span>a misconception</span><span>in the long term</span><span>outperform</span></div>
+      <p style="font-size:15px;color:var(--muted)">Swap roles in round 3: you spin, your teacher talks, and you ask the follow-up.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 9 -->
+<section class="slide" data-label="Listen: School Swap">
+  <p class="eyebrow">Listen · A call between exchange students</p>
+  <h2>School Swap: Noora and Jae</h2>
+  <div class="grid2">
+    <div class="stack">
+      <div class="stage-card"><div class="art">N·J</div><div><div class="t">School Swap</div><div class="s">Noora: from Finland, studying in Seoul · Jae: from South Korea, studying in Helsinki · 1:38 min</div></div></div>
+      <p class="context">Two students changed countries for a year. After two months, they call each other. Listen first without the transcript.</p>
+      <audio id="talkAudio" controls preload="metadata" src="audio/conversation.mp3" style="width:100%"></audio>
+      <div class="row"><button class="btn ghost" id="hideTx">Show transcript</button><a class="btn ghost" href="audio/conversation.mp3" download>Download audio</a></div>
+      <div class="panel" data-quiz>
+        <h3>First listening · the main idea</h3>
+        <p style="font-size:15px;color:var(--muted)">What does Jae think about the two systems?</p>
+        <div class="item" data-answer="b"><div class="opts" style="flex-direction:column">
+          <button class="opt" data-v="a">Korea's system is better, because it taught him discipline.</button>
+          <button class="opt" data-v="b">Neither one wins: he would like a mix of the two.</button>
+          <button class="opt" data-v="c">Finland's system is better, because he has more free time.</button>
+        </div><div class="fb"></div></div>
+      </div>
+      <div class="panel" data-quiz>
+        <h3>Second listening · details</h3>
+        <div class="item" data-answer="F" data-why="False. He thought there was a mistake because the day finished so early, at two o'clock."><div class="q"><span class="n">1</span>Jae was surprised because his first school day in Helsinki was very long.</div><div class="opts"><button class="opt" data-v="T">True</button><button class="opt" data-v="F">False</button></div><div class="fb"></div></div>
+        <div class="item" data-answer="T"><div class="q"><span class="n">2</span>Jae's Finnish classmates speak much better English than he does.</div><div class="opts"><button class="opt" data-v="T">True</button><button class="opt" data-v="F">False</button></div><div class="fb"></div></div>
+        <div class="item" data-answer="T"><div class="q"><span class="n">3</span>Noora feels guilty when she goes to bed early.</div><div class="opts"><button class="opt" data-v="T">True</button><button class="opt" data-v="F">False</button></div><div class="fb"></div></div>
+        <div class="item" data-answer="F" data-why="False. He says it's a bit harder, but it's making him more confident."><div class="q"><span class="n">4</span>Jae finds it easier to decide what to study by himself.</div><div class="opts"><button class="opt" data-v="T">True</button><button class="opt" data-v="F">False</button></div><div class="fb"></div></div>
+        <p class="score" data-score></p>
+      </div>
+    </div>
+    <div class="panel dialogue scroll" id="talk" style="visibility:hidden">
+      <div class="line h"><b>Noora</b><p>Hi Jae! So, two months in Helsinki. How is it?</p></div>
+      <div class="line s"><b>Jae</b><p>Honestly? It's a lot quieter than Seoul. My first day finished at two o'clock. I thought there was a mistake!</p></div>
+      <div class="line h"><b>Noora</b><p>Ha! I thought there was a mistake here, too, because my classmates go to another class after school. Some of them get home at ten at night.</p></div>
+      <div class="line s"><b>Jae</b><p>Yes, the hagwon. That was my life. The closer the exam got, the later I studied.</p></div>
+      <div class="line h"><b>Noora</b><p>Did it help?</p></div>
+      <div class="line s"><b>Jae</b><p>Up to a point. My maths is slightly better than theirs. But their English is far better than mine, and they're much more relaxed in class. They ask questions all the time.</p></div>
+      <div class="line h"><b>Noora</b><p>That's funny. In my class here, almost nobody asks questions. But my classmates are considerably more organised than I am. And the teachers explain things really well.</p></div>
+      <div class="line s"><b>Jae</b><p>Do you feel under pressure?</p></div>
+      <div class="line h"><b>Noora</b><p>A little. The more my friends study, the guiltier I feel when I go to bed at nine!</p></div>
+      <div class="line s"><b>Jae</b><p>I have the opposite problem. The more free time I have, the less I do. In Korea, somebody always told me what to study. Here, the teacher says, "You decide."</p></div>
+      <div class="line h"><b>Noora</b><p>And is that easier?</p></div>
+      <div class="line s"><b>Jae</b><p>No. It's a bit harder, actually. But the more decisions I make, the more confident I become.</p></div>
+      <div class="line h"><b>Noora</b><p>So, which system is better?</p></div>
+      <div class="line s"><b>Jae</b><p>I don't think there's a winner. Korea taught me discipline. Finland is teaching me independence. I'd like a mix: fewer hours than in Seoul, but a bit more homework than in Helsinki.</p></div>
+      <div class="line h"><b>Noora</b><p>More homework? Don't tell your classmates!</p></div>
+      <div class="line s"><b>Jae</b><p>Don't worry. The less they know, the better!</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 -->
+<section class="slide" data-label="Notice: how big is the difference?">
+  <p class="eyebrow">Notice · How big is the difference?</p>
+  <h2>Sort the sentences from Noora and Jae's call.</h2>
+  <p style="color:var(--muted)">Tap a sentence, then tap a group.</p>
+  <div class="panel stack" data-sorter>
+    <div class="chips pool">
+      <button class="chip" data-g="a">It's a lot quieter than Seoul.</button>
+      <button class="chip" data-g="c">The closer the exam got, the later I studied.</button>
+      <button class="chip" data-g="b">My maths is slightly better than theirs.</button>
+      <button class="chip" data-g="a">Their English is far better than mine.</button>
+      <button class="chip" data-g="a">They're much more relaxed in class.</button>
+      <button class="chip" data-g="c">The more my friends study, the guiltier I feel.</button>
+      <button class="chip" data-g="a">My classmates are considerably more organised than I am.</button>
+      <button class="chip" data-g="b">It's a bit harder, actually.</button>
+      <button class="chip" data-g="c">The more free time I have, the less I do.</button>
+      <button class="chip" data-g="c">The more decisions I make, the more confident I become.</button>
+    </div>
+    <div class="bins">
+      <button class="bin" data-bin="a"><h4>A big difference</h4><div class="chips"></div></button>
+      <button class="bin" data-bin="b"><h4>A small difference</h4><div class="chips"></div></button>
+      <button class="bin" data-bin="c"><h4>Two things change together</h4><div class="chips"></div></button>
+    </div>
+    <div class="row"><button class="btn" data-sort-check>Check</button><button class="btn ghost" data-sort-reset>Start again</button><span class="score" data-sort-score></span></div>
+  </div>
+</section>
+
+<!-- 11 -->
+<section class="slide" data-label="The rules">
+  <p class="eyebrow">Grammar · Stronger comparisons</p>
+  <h2>How do we say that two things change <i>together</i>?</h2>
+  <div class="grid2">
+    <div class="panel stack">
+      <ol class="prompts" style="font-size:17px">
+        <li>Look at <i>far better</i>, <i>much more relaxed</i>, <i>slightly better</i>. Which words mean a big difference? Which mean a small one?</li>
+        <li>Can you say <i>very better</i>? What can you say instead?</li>
+        <li>Look at "<b>The more</b> decisions I make, <b>the more</b> confident I become." Which word starts both parts? What comes next?</li>
+        <li>Why does Jae say "the more <b>confident</b> I become", not "the more I become confident"?</li>
+      </ol>
+      <div class="formula"><span><small>big difference</small><b>far / much / a lot / considerably</b> + comparative</span><span><small>small difference</small><b>slightly / a bit / a little</b> + comparative</span><span><small>two changes</small><b>The</b> + comparative + S + V, <b>the</b> + comparative + S + V</span></div>
+    </div>
+    <div class="stack">
+      <details class="reveal"><summary>The more…, the more…: forms</summary><div class="body">
+        <div class="tbl"><table><thead><tr><th>With…</th><th>Example</th></tr></thead><tbody>
+          <tr><td>a verb</td><td><b>The more</b> you read, <b>the more</b> you learn.</td></tr>
+          <tr><td>a noun</td><td><b>The more decisions</b> I make, <b>the fewer mistakes</b> I make.</td></tr>
+          <tr><td>an adjective</td><td><b>The harder</b> the exam is, <b>the more nervous</b> they get.</td></tr>
+          <tr><td>an adverb</td><td><b>The earlier</b> you start, <b>the faster</b> you improve.</td></tr>
+          <tr><td>no verb</td><td><b>The sooner, the better.</b> · <b>The more, the merrier.</b></td></tr>
+        </tbody></table></div>
+      </div></details>
+      <details class="reveal"><summary>How big is the difference?</summary><div class="body">
+        <p><b>Conversation:</b> <i>a lot, much, far</i> · <i>a bit, a little</i></p>
+        <p><b>Academic writing:</b> <i>considerably, far, much</i> · <i>slightly</i></p>
+        <p><b>With nouns:</b> <i><u>much</u> more homework</i> (uncountable) · <i><u>many</u> more students</i>, <i><u>far</u> fewer tests</i> (countable)</p>
+        <p><b>Not exact:</b> <i>Singapore scored considerably higher.</i> <b>Exact:</b> <i>Singapore scored 100 points higher.</i></p>
+      </div></details>
+      <details class="reveal"><summary>Common mistakes</summary><div class="body">
+        <p><s>More you study, more you learn.</s> → <b>The</b> more you study, <b>the</b> more you learn.<br><s>The more I practise, the more I feel confident.</s> → …the more <b>confident</b> I feel.<br><s>The more you read, the better is your vocabulary.</s> → …the better your vocabulary <b>is</b>. (Subject before the verb is the safe choice.)<br><s>very better</s> → <b>much</b> better · <s>much more students</s> → <b>many</b> more students</p>
+      </div></details>
+    </div>
+  </div>
+</section>
+
+<!-- 12 -->
+<section class="slide" data-label="Say it naturally">
+  <p class="eyebrow">Say it naturally</p>
+  <h2>Two halves, two tunes: go up, then come down.</h2>
+  <div class="grid2">
+    <div class="panel stack">
+      <p class="chunk">The more de<b>CI</b>sions I make, <span class="p1">↗</span> the more <b>CON</b>fident I become. <span class="p1">↘</span></p>
+      <p class="chunk">The <b>CLO</b>ser the exam got, <span class="p1">↗</span> the <b>LA</b>ter I studied. <span class="p1">↘</span></p>
+      <p class="chunk">Their <b>ENG</b>lish is <b>FAR</b> better <span class="p1">/ðən/</span> <b>MINE</b>.</p>
+      <div class="row"><button class="btn ghost" data-audio="audio/model-1.mp3">Listen 1</button><button class="btn ghost" data-audio="audio/model-2.mp3">Listen 2</button><button class="btn ghost" data-audio="audio/model-3.mp3">Listen 3</button></div>
+      <p style="font-size:15px;color:var(--muted)">Your voice goes up at the comma: "I haven't finished." It comes down at the end. Stress <i>far</i>, <i>much</i> or <i>considerably</i> to make the difference sound big.</p>
+    </div>
+    <div class="panel stack">
+      <h3>Your turn</h3>
+      <ol class="prompts" style="font-size:17px">
+        <li>Listen and repeat each sentence. Pause a little at the comma.</li>
+        <li>Your teacher says the first half. You finish it: "The more English I hear, …"</li>
+        <li>Write your own sentence about your life and say it three times.</li>
+      </ol>
+      <input type="text" aria-label="Your sentence" placeholder="The older I get, the …">
+    </div>
+  </div>
+</section>
+
+<!-- 13 -->
+<section class="slide" data-label="Practice 1: the exchange report">
+  <p class="eyebrow">Practice 1</p>
+  <h2>Noora has to write a report for her school in Finland. Choose the right words.</h2>
+  <div class="grid2">
+    <div class="panel conf">
+      <p class="eyebrow" style="margin:0">Exchange report · Month 2</p>
+      Life at my new school is <select data-ans="far more" data-opts="far more|very more|many more"></select> intense than at home. My classmates finish school at five, but there are <select data-ans="many more" data-opts="many more|much more|very more"></select> classes in the evening. The closer the exams are, <select data-ans="the later" data-opts="the later|later|the latest"></select> everyone goes to bed. I sleep eight hours, which is <select data-ans="considerably longer than" data-opts="considerably longer than|considerably long than|considerably longer that"></select> most of my friends.
+      <br>However, I am learning a lot. <select data-ans="The more" data-opts="The more|More|The most"></select> I watch my classmates, the more <select data-ans="organised I become" data-opts="organised I become|I become organised|organised become I"></select>. My maths is still weaker than theirs, but the gap is only <select data-ans="slightly" data-opts="slightly|far|very"></select> bigger than ten points now, and it gets smaller every week. The teachers are great, too: the more questions I ask, <select data-ans="the better they explain" data-opts="the better they explain|they explain better|better they explain"></select>. My advice for the next student is simple: start learning Korean early. The sooner, <select data-ans="the better" data-opts="the better|better|the best"></select>!
+      <div class="row" style="margin-top:8px"><button class="btn" data-sel-check>Check</button><span class="score" data-sel-score></span></div>
+    </div>
+    <div class="panel stack">
+      <h3>Explain it</h3>
+      <ol class="prompts" style="font-size:17px">
+        <li>Why is it <i>many more classes</i> but <i>much more homework</i>?</li>
+        <li>Why is "the more I become organised" wrong?</li>
+        <li>Which words in the report could you use in an academic essay? Which are better for conversation?</li>
+      </ol>
+      <p style="color:var(--muted);font-size:15px">Noora and Jae are fictional.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 14 -->
+<section class="slide" data-label="Practice 2: build the sentence">
+  <p class="eyebrow">Practice 2</p>
+  <h2>Build sentences about schools and learning.</h2>
+  <div class="panel stack" id="builder" style="max-width:820px">
+    <p style="font-size:15px;color:var(--muted);margin:0">Tap the words in order. Tap a word in the answer to send it back.</p>
+  </div>
+</section>
+
+<!-- 15 -->
+<section class="slide" data-label="Game: Chain Reaction">
+  <p class="eyebrow">Game · Chain Reaction</p>
+  <h2>Take the end of the last sentence and start a new one. How long can the chain get?</h2>
+  <div class="grid2">
+    <div class="stack">
+      <div class="panel stack">
+        <span class="score">First link</span>
+        <div class="big" id="cnS" aria-live="polite">Press New chain.</div>
+        <div class="row"><button class="btn" id="cnNew">New chain</button><button class="btn ghost" id="cnAdd" disabled>+1 link</button><button class="btn ghost" id="cnUndo" disabled>Undo</button></div>
+      </div>
+      <div class="panel stack">
+        <div class="row" style="justify-content:space-between"><span class="timer" id="cnT">2:00</span><button class="btn ghost" id="cnStart">Start timer</button></div>
+        <div><span class="score">Links</span> <span class="big" id="cnN">0</span> <span class="score" style="margin-left:18px">Best chain</span> <span class="big" id="cnB">0</span></div>
+      </div>
+    </div>
+    <div class="panel stack">
+      <h3>How to play</h3>
+      <p>You and your teacher take turns. Each new sentence starts with the <b>end</b> of the last one.</p>
+      <div class="frame"><b>You:</b> The more homework students get, the less they sleep.<br><b>Teacher:</b> The less they sleep, the more tired they feel.<br><b>You:</b> The more tired they feel, the …</div>
+      <p style="margin:0">Count a link only if the grammar is right. If there's a mistake, correct it together and continue. The chain ends when someone needs more than ten seconds.</p>
+      <p style="color:var(--muted);font-size:15px;margin:0">Then look back: is the final sentence a logical result of the first one? In an academic argument, a long chain is often a weak chain.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 16 -->
+<section class="slide" data-label="Advise the minister">
+  <p class="eyebrow">Production · Advise the minister</p>
+  <h2>You're an education adviser. Recommend one change, and be honest about the trade-off.</h2>
+  <div class="grid2">
+    <div class="stack">
+      <div class="panel voicemail stack" id="vm" aria-live="polite"><span class="from">Minister of Education</span><span class="msg">Press Next minister.</span></div>
+      <div class="row"><button class="btn" id="vmNext">Next minister</button><span class="score" id="vmLeft"></span></div>
+      <div class="panel stack">
+        <div class="row" style="justify-content:space-between"><span class="timer" id="vT">2:00</span><span class="row"><button class="btn ghost" id="vStart">Start</button><button class="btn ghost" id="vReset">Reset</button></span></div>
+        <p style="font-size:15px;color:var(--muted);margin:0">2 minutes to plan with notes, then 2 minutes to speak. Your teacher is the minister and will ask two difficult questions.</p>
+      </div>
+      <p style="color:var(--muted);font-size:14px;margin:0">The countries on the cards are fictional.</p>
+    </div>
+    <div class="panel stack">
+      <h3>Your advice must…</h3>
+      <ul class="checklist">
+        <li><label><input type="checkbox"><span>describe the problem in one sentence</span></label></li>
+        <li><label><input type="checkbox"><span>recommend one idea from Singapore, South Korea, Finland or Brazil</span></label></li>
+        <li><label><input type="checkbox"><span>use two strong comparisons (<i>far, considerably, slightly…</i>)</span></label></li>
+        <li><label><input type="checkbox"><span>use <i>the more…, the more…</i> at least once</span></label></li>
+        <li><label><input type="checkbox"><span>use four words from today (autonomy, thrive, assess…)</span></label></li>
+        <li><label><input type="checkbox"><span>explain the trade-off: <i>We would gain…, but we might lose…</i></span></label></li>
+      </ul>
+      <p style="color:var(--muted);font-size:15px">Then swap: you are the minister, and your teacher gives advice on a new card. Ask one difficult question.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 17 -->
+<section class="slide" data-label="Feedback">
+  <p class="eyebrow">Feedback</p>
+  <h2>Two stars and a wish</h2>
+  <div class="grid2">
+    <div class="panel stack">
+      <h3>Your teacher's feedback</h3>
+      <div><label for="st1">★ Star 1: something that worked well</label><input type="text" id="st1"></div>
+      <div><label for="st2">★ Star 2: something that worked well</label><input type="text" id="st2"></div>
+      <div><label for="w1">Wish: one thing to improve</label><input type="text" id="w1"></div>
+      <p style="color:var(--muted);font-size:15px">And you: did skimming first help you when you had to find the facts? How?</p>
+    </div>
+    <div class="panel stack">
+      <h3>After this lesson, I can…</h3>
+      <ul class="checklist">
+        <li><label><input type="checkbox"><span>skim an article for the main idea and scan it for facts</span></label></li>
+        <li><label><input type="checkbox"><span>say how big a difference is (<i>far, considerably, slightly, a bit</i>)</span></label></li>
+        <li><label><input type="checkbox"><span>describe two changes that happen together with <i>the more…, the more…</i></span></label></li>
+        <li><label><input type="checkbox"><span>use ten new words about school systems (compulsory, autonomy, thrive…)</span></label></li>
+        <li><label><input type="checkbox"><span>explain why a link between two things doesn't prove a cause</span></label></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 18 -->
+<section class="slide" data-label="Phrases to keep">
+  <p class="eyebrow">Take these with you</p>
+  <h2>Phrases for comparing systems and giving advice</h2>
+  <div class="grid3">
+    <div class="panel"><h3>How big is the difference?</h3><p>X is far / considerably higher than Y.<br>X is only slightly higher than Y.<br>There are many more / far fewer…<br>X scored 100 points higher than Y.</p></div>
+    <div class="panel"><h3>Two changes together</h3><p>The more you…, the more you…<br>The earlier you…, the better…<br>The less they…, the more … they feel.<br>The sooner, the better.</p></div>
+    <div class="panel"><h3>Careful conclusions</h3><p>X and Y are linked, but…<br>That doesn't mean X causes Y.<br>There's a trade-off between X and Y.<br>We would gain…, but we might lose…</p></div>
+  </div>
+</section>
+
+<!-- 19 -->
+<section class="slide" data-label="Before you go">
+  <p class="eyebrow">Before you go</p>
+  <h2>Three quick questions</h2>
+  <div class="panel stack" style="max-width:760px">
+    <div><label for="e1">1. What's the difference between skimming and scanning?</label><textarea id="e1" rows="2"></textarea></div>
+    <div><label for="e2">2. Correct the sentence: "More I study, more I get confident, and my English is very better now."</label><textarea id="e2" rows="2"></textarea></div>
+    <div><label for="e3">3. Finish this sentence about you, with a word from today: "The more autonomy I have, …"</label><textarea id="e3" rows="2"></textarea></div>
+  </div>
+</section>
+
+</main>
+
+<nav class="nav">
+  <button class="btn ghost" id="prev">← Back</button>
+  <span class="mid" id="mid"></span>
+  <button class="btn" id="next">Next →</button>
+</nav>
+
+<script>
+(function(){
+const slides=[...document.querySelectorAll('.slide')];
+let i=0;
+const count=document.getElementById('count'),prog=document.getElementById('prog'),mid=document.getElementById('mid');
+function show(n){
+  i=Math.max(0,Math.min(slides.length-1,n));
+  slides.forEach((s,k)=>s.classList.toggle('on',k===i));
+  count.textContent=(i+1)+' / '+slides.length;
+  prog.style.width=((i+1)/slides.length*100)+'%';
+  mid.textContent=slides[i].dataset.label||'';
+  document.getElementById('prev').disabled=i===0;
+  document.getElementById('next').disabled=i===slides.length-1;
+  try{history.replaceState(null,'','#s'+(i+1))}catch(e){}
+  window.scrollTo(0,0);
+}
+document.getElementById('prev').onclick=()=>show(i-1);
+document.getElementById('next').onclick=()=>show(i+1);
+document.addEventListener('keydown',e=>{
+  if(/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))return;
+  if(e.key==='ArrowRight'||e.key==='PageDown')show(i+1);
+  if(e.key==='ArrowLeft'||e.key==='PageUp')show(i-1);
+});
+const m=/^#s(\d+)$/.exec(location.hash);show(m?+m[1]-1:0);
+const shuffle=a=>{for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a};
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fmt=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+
+// article copy, guesses and scanning quiz
+document.getElementById('articleCopy').innerHTML=document.getElementById('article').innerHTML;
+const countries=['Brazil','Finland','Singapore','South Korea'];
+const scanWhy=['Finland','South Korea','Singapore','Brazil','Finland'],scanPar=[4,3,2,5,4];
+const guessItems=[...document.querySelectorAll('#guessBox .item')],scanScore=document.querySelector('#scanBox [data-score]');
+guessItems.forEach((g,k)=>{
+  const text=g.querySelector('.q').textContent.slice(1),s=g.querySelector('select');
+  s.innerHTML='<option value="">Your guess…</option>'+countries.map(c=>`<option>${c}</option>`).join('');s.setAttribute('aria-label','Guess for: '+text);
+  const d=document.createElement('div');d.className='item';d.dataset.answer=scanWhy[k];d.dataset.why='Look at paragraph '+scanPar[k]+'.';
+  d.innerHTML=`<div class="q"><span class="n">${k+1}</span>${text}</div><span class="yourguess"></span><div class="opts">${countries.map(c=>`<button class="opt" data-v="${c}">${c}</button>`).join('')}</div><div class="fb"></div>`;
+  scanScore.before(d);
+  s.onchange=()=>d.querySelector('.yourguess').textContent=s.value?'Your guess: '+s.value:'';
+});
+let sk=90,skId=null;const skT=document.getElementById('skT'),skS=document.getElementById('skS');
+skS.onclick=()=>{if(skId){clearInterval(skId);skId=null;skS.textContent='Start timer';return}if(sk<=0)sk=90;skS.textContent='Pause';skId=setInterval(()=>{sk--;skT.textContent=fmt(sk);if(sk<=0){clearInterval(skId);skId=null;skS.textContent='Start timer';skT.textContent="Time's up"}},1000)};
+
+// audio
+const clip=new Audio();
+const talk=document.getElementById('talk');
+const paras=[...talk.querySelectorAll('.line')];
+const talkAudio=document.getElementById('talkAudio');
+document.querySelectorAll('[data-audio]').forEach(b=>b.onclick=()=>{talkAudio.pause();clip.src=b.dataset.audio;clip.currentTime=0;clip.play()});
+const starts=[0.0, 5.92, 12.78, 23.46, 29.3, 30.47, 40.48, 54.08, 55.64, 62.13, 71.96, 73.49, 79.42, 81.77, 92.1, 96.0];
+let cur=-1;
+talkAudio.addEventListener('play',()=>clip.pause());
+talkAudio.addEventListener('timeupdate',()=>{
+  let k=-1;starts.forEach((t,i)=>{if(talkAudio.currentTime>=t-0.1)k=i});
+  if(talkAudio.ended)k=-1;
+  if(k===cur)return;cur=k;
+  paras.forEach((l,i)=>l.classList.toggle('speaking',i===k));
+  if(k>=0&&talk.style.visibility!=='hidden')paras[k].scrollIntoView({block:'nearest',behavior:'smooth'});
+});
+talkAudio.addEventListener('ended',()=>paras.forEach(l=>l.classList.remove('speaking')));
+paras.forEach((l,i)=>{l.style.cursor='pointer';l.title='Play from here';l.onclick=()=>{talkAudio.currentTime=starts[i];talkAudio.play()}});
+document.getElementById('hideTx').onclick=e=>{const h=talk.style.visibility==='hidden';talk.style.visibility=h?'':'hidden';e.target.textContent=h?'Hide transcript':'Show transcript'};
+
+// quizzes
+document.querySelectorAll('[data-quiz]').forEach(q=>{
+  const items=[...q.querySelectorAll('.item')];const score=q.querySelector('[data-score]');
+  const upd=()=>{const done=items.filter(it=>it.dataset.done);const right=done.filter(it=>it.dataset.done==='1').length;if(score)score.textContent=done.length?`Score: ${right} / ${items.length}`:''};
+  items.forEach(it=>{
+    const fb=it.querySelector('.fb');
+    it.querySelectorAll('.opt').forEach(o=>o.onclick=()=>{
+      if(it.dataset.done)return;
+      const ok=o.dataset.v===it.dataset.answer;o.classList.add(ok?'right':'wrong');
+      if(!ok)it.querySelectorAll('.opt').forEach(x=>{if(x.dataset.v===it.dataset.answer)x.classList.add('right')});
+      it.dataset.done=ok?'1':'0';
+      fb.className='fb '+(ok?'ok':'no');fb.textContent=ok?(it.dataset.why?'Correct. '+it.dataset.why:'Correct.'):(it.dataset.why||'Not quite. Look at the correct answer.');
+      upd();
+    });
+  });
+});
+
+// flip cards
+document.querySelectorAll('.flip').forEach(f=>f.onclick=()=>f.classList.toggle('on'));
+document.getElementById('allMeanings').onclick=e=>{const cards=[...document.querySelectorAll('#voices .flip')];const open=!cards.every(c=>c.classList.contains('on'));cards.forEach(c=>c.classList.toggle('on',open));e.target.textContent=open?'Hide all meanings':'Show all meanings'};
+
+// tutor reply gap fill
+const gaps=[...document.querySelectorAll('#vocabGaps select')];
+const gopts=gaps.map(g=>g.dataset.gap).sort((a,b)=>a.localeCompare(b));
+gaps.forEach(g=>{g.innerHTML='<option value="">……</option>'+gopts.map(o=>`<option>${o}</option>`).join('');g.setAttribute('aria-label','Gap')});
+document.getElementById('gapCheck').onclick=()=>{let r=0;gaps.forEach(g=>{const ok=g.value===g.dataset.gap;if(ok)r++;g.className=g.value?(ok?'ok':'no'):''});document.getElementById('gapScore').textContent=`${r} / ${gaps.length}`};
+
+// inline selects
+document.querySelectorAll('select[data-opts]').forEach(s=>{s.innerHTML='<option value="">……</option>'+shuffle(s.dataset.opts.split('|')).map(o=>`<option>${o}</option>`).join('');s.setAttribute('aria-label','Choose the words')});
+document.querySelectorAll('[data-sel-check]').forEach(b=>b.onclick=()=>{const p=b.closest('.panel'),ss=[...p.querySelectorAll('select[data-ans]')];let r=0;ss.forEach(s=>{const ok=s.value===s.dataset.ans;if(ok)r++;s.className=s.value?(ok?'ok':'no'):''});p.querySelector('[data-sel-score]').textContent=`${r} / ${ss.length}`});
+
+// study habits wheel
+const chQs=["Describe a typical school day when you were twelve.","Should university be free for everyone? Why?","Talk about a time you found it hard to keep up with a class or a job.","Do children in your country have too much homework or not enough?","Describe the school where you would thrive.","Should schools teach students how to manage money, cook or fix things?","Is private tutoring fair? Why do families pay for it?","What should be compulsory at school, but isn't?"];
+const chWords=["compulsory","a standardised test","assess","autonomy","private tutoring","keep up with","narrow the gap","a trade-off","well-being","thrive"];
+let chPool=[],rounds=0,points=0,bonusUsed=false;
+const chQ=document.getElementById('chQ'),chW=document.getElementById('chW'),chR=document.getElementById('chR'),chP=document.getElementById('chP'),chB=document.getElementById('chBonus');
+document.getElementById('chDeal').onclick=()=>{
+  if(!chPool.length)chPool=shuffle([...chQs]);
+  const final=chPool.pop();rounds++;chR.textContent=rounds;
+  let t=0;
+  const tick=()=>{chQ.textContent=chQs[Math.floor(Math.random()*chQs.length)];if(++t<8&&!reduce)setTimeout(tick,60+t*14);else chQ.textContent=final};tick();
+  chW.innerHTML='';shuffle([...chWords]).slice(0,3).forEach(w=>{const b=document.createElement('button');b.className='wordbtn';b.textContent=w;b.onclick=()=>{b.classList.toggle('used');points+=b.classList.contains('used')?1:-1;chP.textContent=points};chW.appendChild(b)});
+  chB.disabled=false;bonusUsed=false;resetCh();
+};
+chB.onclick=()=>{if(bonusUsed)return;bonusUsed=true;points++;chP.textContent=points;chB.disabled=true};
+let cs=60,cid=null;const chT=document.getElementById('chT'),chS=document.getElementById('chStart');
+const cf=()=>chT.textContent=fmt(cs);
+function resetCh(){clearInterval(cid);cid=null;cs=60;cf();chS.textContent='Start timer'}
+chS.onclick=()=>{if(cid){clearInterval(cid);cid=null;chS.textContent='Start timer';return}if(cs<=0)cs=60;chS.textContent='Pause';cid=setInterval(()=>{cs--;cf();if(cs<=0){clearInterval(cid);cid=null;chS.textContent='Start timer';chT.textContent="Time's up"}},1000)};
+
+// sorter
+document.querySelectorAll('[data-sorter]').forEach(S=>{
+  const poolEl=S.querySelector('.pool'),chips=[...poolEl.children],bins=[...S.querySelectorAll('.bin')],out=S.querySelector('[data-sort-score]');let sel=null;
+  chips.forEach(c=>c.onclick=e=>{e.stopPropagation();const inBin=c.closest('.bin');if(sel&&sel!==c&&inBin){sel.classList.remove('sel','right','wrong');inBin.querySelector('.chips').appendChild(sel);sel=null;return}chips.forEach(x=>x.classList.remove('sel'));if(sel===c){sel=null;return}sel=c;c.classList.add('sel')});
+  bins.forEach(b=>b.onclick=()=>{if(!sel)return;sel.classList.remove('sel','right','wrong');b.querySelector('.chips').appendChild(sel);sel=null});
+  S.querySelector('[data-sort-check]').onclick=()=>{let r=0,n=0;bins.forEach(b=>b.querySelectorAll('.chip').forEach(c=>{n++;const ok=c.dataset.g===b.dataset.bin;if(ok)r++;c.classList.toggle('right',ok);c.classList.toggle('wrong',!ok)}));out.textContent=`${r} / ${chips.length} correct`+(n<chips.length?` · ${chips.length-n} still to sort`:'')};
+  S.querySelector('[data-sort-reset]').onclick=()=>{chips.forEach(c=>{c.classList.remove('sel','right','wrong');poolEl.appendChild(c)});sel=null;out.textContent=''};
+});
+
+// sentence builder
+const sents=["The more you read, the more words you learn.","The earlier children start school, the longer they study.","The harder the exam is, the more nervous students feel.","Singapore scored considerably higher than the OECD average.","The more autonomy teachers have, the more creative their lessons become."];
+const builder=document.getElementById('builder');
+sents.forEach((s,k)=>{
+  const words=s.split(' ');
+  const d=document.createElement('div');d.className='bld';
+  d.innerHTML=`<div><span class="n">${k+1}</span></div><div class="build" aria-label="Your sentence"></div><div class="tiles"></div><div class="row"><button class="btn ghost">Check</button><span class="fb"></span></div>`;
+  const build=d.querySelector('.build'),tiles=d.querySelector('.tiles'),fb=d.querySelector('.fb');
+  shuffle([...words]).forEach(w=>{const t=document.createElement('button');t.className='tile';t.textContent=w;t.onclick=()=>{if(t.parentNode===tiles){build.appendChild(t)}else{tiles.appendChild(t)}fb.textContent='';fb.className='fb'};tiles.appendChild(t)});
+  d.querySelector('.btn').onclick=()=>{const got=[...build.children].map(x=>x.textContent).join(' ');const ok=got===s;fb.className='fb '+(ok?'ok':'no');fb.textContent=ok?'Correct.':(tiles.children.length?'Use all the words.':'Not quite. Try another order.')};
+  builder.appendChild(d);
+});
+const own=document.createElement('div');own.className='bld';own.innerHTML='<label for="ownS">Now write one sentence of your own about teachers, with <i>the more…, the…</i></label><input type="text" id="ownS">';builder.appendChild(own);
+
+// chain reaction
+const chains=["The more homework students get, the less they sleep.","The earlier children start school, the less they play.","The more languages you speak, the more people you meet.","The smaller the class is, the more students speak.","The more exams students take, the more they worry.","The more you travel, the more you learn about other cultures.","The better the teacher is, the more questions students ask.","The more time teenagers spend online, the less they read."];
+let cnPool=[],cnK=0,cnBest=0;const $=id=>document.getElementById(id);
+const cnDraw=()=>{cnBest=Math.max(cnBest,cnK);$('cnN').textContent=cnK;$('cnB').textContent=cnBest;$('cnUndo').disabled=cnK<1};
+$('cnNew').onclick=()=>{if(!cnPool.length)cnPool=shuffle([...chains]);$('cnS').textContent=cnPool.pop();cnK=0;cnDraw();$('cnAdd').disabled=false;resetN()};
+$('cnAdd').onclick=()=>{cnK++;cnDraw()};
+$('cnUndo').onclick=()=>{if(cnK>0){if(cnBest===cnK)cnBest--;cnK--;cnDraw()}};
+let ns=120,nid=null;
+function resetN(){clearInterval(nid);nid=null;ns=120;$('cnT').textContent=fmt(ns);$('cnStart').textContent='Start timer'}
+$('cnStart').onclick=()=>{if(nid){clearInterval(nid);nid=null;$('cnStart').textContent='Start timer';return}if(ns<=0)ns=120;$('cnStart').textContent='Pause';nid=setInterval(()=>{ns--;$('cnT').textContent=fmt(ns);if(ns<=0){clearInterval(nid);nid=null;$('cnStart').textContent='Start timer';$('cnT').textContent="Time's up"}},1000)};
+
+// voicemails
+const vms=[
+ ["Minister of Education, Norland","Our test scores are excellent, but our teenagers sleep five hours a night and many of them hate school. What should we change?"],
+ ["Minister of Education, Costa Verde","Our children are at school for only four hours a day, and they are falling behind in maths. We don't have much money. Where do we start?"],
+ ["Minister of Education, Estmark","Rich families pay for private tutoring. Poor families can't. The gap between them gets wider every year. How can we narrow it?"],
+ ["Minister of Education, Tarrin","Every teacher follows the same book and the same plan, minute by minute. Our best teachers are leaving. What would you do?"],
+ ["Minister of Education, Oskavia","We have no national tests, so we don't know which schools need help. Teachers are afraid that tests will put children under pressure. Should we introduce them?"]
+];
+let vPool=[];const vm=document.getElementById('vm'),vmLeft=document.getElementById('vmLeft');
+document.getElementById('vmNext').onclick=()=>{if(!vPool.length)vPool=shuffle([...vms]);const v=vPool.pop();vm.innerHTML=`<span class="from">${v[0]}</span><span class="msg">"${v[1]}"</span>`;vmLeft.textContent=vPool.length+' left';resetV()};
+let vs=120,vid=null;const vT=document.getElementById('vT'),vS=document.getElementById('vStart');
+function resetV(){clearInterval(vid);vid=null;vs=120;vT.textContent=fmt(vs);vT.classList.remove('warn');vS.textContent='Start'}
+vS.onclick=()=>{if(vid){clearInterval(vid);vid=null;vS.textContent='Start';return}if(vs<=0)vs=120;vS.textContent='Pause';vid=setInterval(()=>{vs--;vT.textContent=fmt(vs);vT.classList.toggle('warn',vs<=15);if(vs<=0){clearInterval(vid);vid=null;vS.textContent='Start';vT.textContent="Time's up"}},1000)};
+document.getElementById('vReset').onclick=resetV;
+})();
+</script>
+</body></html>

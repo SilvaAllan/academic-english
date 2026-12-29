@@ -1,0 +1,212 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"></head><body>
+<title>Homework: More School, Better Results?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: a single study sheet; Inês's teaching diary is the shared context, tasks follow it */
+:root{--paper:#F4F6F9;--card:#FFFFFF;--ink:#16203A;--muted:#566079;--line:#D9DFE9;--hl:#F6CB45;--hl-soft:#FCEFC0;--teal:#1E7568;--teal-soft:#DCEFEB;--wrong:#B93C26;--wrong-soft:#F8E1DB;
+--display:"Young Serif",Georgia,serif;--body:"Figtree",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--paper:#0F1420;--card:#171E2E;--ink:#E7EBF4;--muted:#9BA4BA;--line:#2A3349;--hl:#E9BC36;--hl-soft:#3A3218;--teal:#58B9A9;--teal-soft:#16302C;--wrong:#E6765F;--wrong-soft:#3A1F1A;color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#0F1420;--card:#171E2E;--ink:#E7EBF4;--muted:#9BA4BA;--line:#2A3349;--hl:#E9BC36;--hl-soft:#3A3218;--teal:#58B9A9;--teal-soft:#16302C;--wrong:#E6765F;--wrong-soft:#3A1F1A;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.6}
+.wrap{max-width:780px;margin:0 auto;padding-inline:16px;padding-block:32px 64px;display:flex;flex-direction:column;gap:22px}
+h1,h2{font-family:var(--display);font-weight:400;line-height:1.2;text-wrap:balance;margin:0}
+h1{font-size:clamp(30px,5vw,42px)} h2{font-size:22px}
+p{margin:0}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);margin:0 0 6px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;display:flex;flex-direction:column;gap:12px}
+.post{border-left:4px solid var(--hl)}
+.post .by{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.item{display:flex;flex-direction:column;gap:6px;padding-top:10px;border-top:1px solid var(--line)}
+.item .wrongq{font-style:italic;color:var(--muted)}
+.n{font-family:var(--mono);font-size:12px;color:var(--muted);margin-right:6px}
+input[type=text],textarea{width:100%;font:inherit;font-size:15px;border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:var(--paper);color:var(--ink)}
+input.ok{border-color:var(--teal);background:var(--teal-soft)} input.no{border-color:var(--wrong);background:var(--wrong-soft)}
+.fb{font-size:14px;min-height:1.2em}.fb.ok{color:var(--teal)}.fb.no{color:var(--wrong)}
+.btn{font:inherit;cursor:pointer;border:1px solid var(--ink);background:var(--ink);color:var(--paper);border-radius:999px;padding:8px 18px;font-weight:600;font-size:15px}
+.btn.ghost{background:transparent;color:var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.build{min-height:42px;border:1px dashed var(--line);border-radius:8px;padding:6px;display:flex;flex-wrap:wrap;gap:6px;background:var(--paper)}
+.tiles{display:flex;flex-wrap:wrap;gap:6px}
+.tile{font:inherit;font-size:15px;cursor:pointer;border:1px solid var(--ink);background:var(--card);color:var(--ink);border-radius:6px;padding:3px 10px}
+.tile.used{visibility:hidden}
+.score{font-family:var(--mono);font-size:14px;color:var(--muted)}
+.checklist{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:6px}
+.checklist label{display:flex;gap:10px;cursor:pointer}
+.checklist input{margin-top:5px;width:18px;height:18px;accent-color:var(--teal)}
+.profile{line-height:2.1}
+select{font:inherit;font-size:15px;border:1px solid var(--line);border-radius:6px;padding:2px 6px;background:var(--paper);color:var(--ink);max-width:100%}
+select.ok{border-color:var(--teal);background:var(--teal-soft)} select.no{border-color:var(--wrong);background:var(--wrong-soft)}
+select:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
+.tip{background:var(--hl-soft);border:1px solid var(--hl);border-radius:12px;padding:18px 20px;display:flex;flex-direction:column;gap:10px}
+.aaa{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px}
+.aaa div{background:var(--card);border-radius:8px;padding:10px 12px}
+.aaa b{font-family:var(--display);font-size:20px;font-weight:400;display:block}
+.btn:focus-visible,.tile:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
+.lit{line-height:2.1}
+.tt{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px}
+.tt div{background:var(--card);border-radius:8px;padding:10px 12px}
+.tt b{font-family:var(--display);font-size:18px;font-weight:400;display:block}
+.model{font-size:14px;color:var(--teal);display:none}.show-models .model{display:block}
+.task{font-size:13px;font-family:var(--mono);color:var(--teal)}
+@media print{.noprint{display:none!important}body{background:#fff}.card,.tip{break-inside:avoid}.wrap{padding-block:0}}
+.pgap{display:inline-block;min-width:110px;border-bottom:1px solid var(--ink);margin:0 3px}
+.popts{font-size:13px;color:var(--muted)}
+.wordbox{border:1px dashed var(--line);border-radius:8px;padding:8px 12px;font-size:14px}
+.nt{border-collapse:collapse;width:100%;font-size:15px}.nt th,.nt td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line)}
+.lit p{margin-bottom:4px}
+</style>
+<div class="wrap">
+<header>
+  <p class="eyebrow">Homework · Module 2 · Lesson 6 · about 40 minutes</p>
+  <h1>More School, Better Results?</h1>
+  <p class="row noprint" style="margin-top:10px"><a class="btn ghost" href="homework.pdf" download style="text-decoration:none">Download PDF</a></p>
+</header>
+
+<section class="card post">
+  <p class="by">Inês's teaching diary · final year</p>
+  <p><b>Inês Duarte</b> is studying to become a primary school teacher in Porto. This month she is visiting three very different schools, and at the end she has to choose one for her six-month placement. Everything in this homework comes from Inês's diary: an email from her supervisor, her notes on the schools, a summary of a study about homework, her messages to a friend and a post for her class blog.</p>
+</section>
+
+<section class="card" id="partV">
+  <p class="eyebrow">Part 1 · Vocabulary in context</p>
+  <h2>An email from Inês's supervisor. Complete it.</h2>
+  <div class="profile" id="vprof">
+    Dear Inês, your six-month placement is <select data-gap="compulsory"></select>: you can't finish the course without it. So choose carefully! At a school with a lot of <select data-gap="autonomy"></select>, you will plan your own lessons. That is exciting, but it's also hard work, so there is a <select data-gap="trade-off"></select>. Look at how teachers <select data-gap="assess"></select> their students. Do they use projects, or does everyone take the same <select data-gap="standardised test"></select>? Ask what happens when a child can't <select data-gap="keep up with"></select> the rest of the class. Is there free help, or do parents have to pay for <select data-gap="private tutoring"></select>? Good schools try to <select data-gap="narrow the gap"></select> between stronger and weaker students. Finally, look at the children's faces. Their <select data-gap="well-being"></select> matters as much as their grades, and young teachers <select data-gap="thrive"></select> in happy schools, too. Best wishes, Dr Moreira
+  </div>
+  <div class="row noprint"><button class="btn" id="checkV">Check</button><span class="score" id="scoreV"></span></div>
+  <p style="font-size:13px;color:var(--muted)">One word in the list is extra. It's from Lesson 5.</p>
+</section>
+
+<section class="card" id="partB">
+  <p class="eyebrow">Part 2 · How big is the difference?</p>
+  <h2>Read Inês's notes on the three schools, then choose the right words.</h2>
+  <div class="tbl" style="overflow-x:auto">
+    <table class="nt">
+      <thead><tr><th>School</th><th>Students per class</th><th>Hours a day</th><th>Homework / week</th><th>Average maths grade (0–20)</th></tr></thead>
+      <tbody>
+        <tr><td>Riverside</td><td>30</td><td>8</td><td>10 hours</td><td>15.2</td></tr>
+        <tr><td>Oak Lane</td><td>28</td><td>6</td><td>3 hours</td><td>14.9</td></tr>
+        <tr><td>Little Forest</td><td>14</td><td>5</td><td>none</td><td>12.1</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="lit sel">
+    Classes at Little Forest are <select data-ans="much smaller" data-opts="much smaller|very smaller|slightly smaller"></select> than at the other two schools: only 14 students! Riverside has <select data-ans="slightly" data-opts="slightly|considerably|many"></select> bigger classes than Oak Lane, but the difference is only two students. The school day at Riverside is <select data-ans="considerably longer" data-opts="considerably longer|a bit longer|considerable longer"></select> than at Little Forest, and students get <select data-ans="far more" data-opts="far more|many more|very more"></select> homework than at Oak Lane. Does it help? Not much. Riverside's average grade is only <select data-ans="a bit higher" data-opts="a bit higher|a lot higher|a bit high"></select> than Oak Lane's. The teachers at Little Forest say, "The smaller the class is, <select data-ans="the more" data-opts="the more|more|the most"></select> each child speaks." A teacher at Riverside disagrees: "The harder they work, <select data-ans="the better their grades are" data-opts="the better their grades are|better are their grades|their grades are better"></select>." And the children at Riverside? One boy told me, "The more homework I get, <select data-ans="the less time" data-opts="the less time|less time|the fewer time"></select> I have to play."
+  </div>
+  <div class="row noprint"><button class="btn" data-sel-check>Check</button><span class="score" data-sel-score></span></div>
+  <p style="font-size:13px;color:var(--muted)">The three schools are fictional.</p>
+</section>
+
+<section class="card" id="partC">
+  <p class="eyebrow">Part 3 · Read like a researcher</p>
+  <h2>Skim the summary in 30 seconds, then scan it for the answers.</h2>
+  <div class="post card" style="padding:14px 16px">
+    <p>Does homework help? In 2006, Harris Cooper, Jorgianne Civey Robinson and Erika Patall published a review of American studies from 1987 to 2003. In general, students who did more homework had better results. However, the link was considerably stronger for students in grades 7 to 12 (about ages 12 to 18) than for younger children. And more was not always better: for older high school students, more than about two hours a night was not linked to higher achievement.</p>
+    <p style="margin-top:10px">Many of these studies only show a link between homework and results. They don't prove that homework <i>causes</i> better results. Perhaps stronger students simply do more of it.</p>
+  </div>
+  <div class="lit sel">
+    <p><span class="n">1</span>The main idea is that homework <select data-ans="can help, but it depends on age and amount" data-opts="can help, but it depends on age and amount|always helps, so more is better|never helps younger children"></select>.</p>
+    <p><span class="n">2</span>The review covers studies from a period of <select data-ans="16 years" data-opts="16 years|6 years|30 years"></select>.</p>
+    <p><span class="n">3</span>The link was weaker for <select data-ans="younger children" data-opts="younger children|teenagers|adults"></select>.</p>
+    <p><span class="n">4</span>For older students, the limit seems to be about <select data-ans="two hours a night" data-opts="two hours a night|two hours a week|twelve hours a week"></select>.</p>
+  </div>
+  <div class="row noprint"><button class="btn" data-sel-check>Check</button><span class="score" data-sel-score></span></div>
+  <p style="font-size:13px;color:var(--muted)">Cooper, Robinson and Patall (2006) is a real review, published in the <i>Review of Educational Research</i>.</p>
+  <div class="item" style="border-top:0;padding-top:0">
+    <p><b>Think about it.</b> A parent says: "My daughter does three hours of homework every night, so she will get the best grades." What would you answer? Write two or three sentences.</p>
+    <textarea rows="3" aria-label="Your answer"></textarea>
+  </div>
+</section>
+
+<section class="card" id="partA">
+  <p class="eyebrow">Part 4 · Find the mistake</p>
+  <h2>Inês sent these messages to a friend. Each one has a mistake. Correct it.</h2>
+  <div class="item" data-ok="the more i visit schools, the more i learn"><p><span class="n">1</span><span class="wrongq">More I visit schools, more I learn.</span></p><input type="text" aria-label="Sentence 1"><span class="fb"></span><span class="model">The more I visit schools, the more I learn.</span></div>
+  <div class="item" data-ok="this school is much better than the first one|this school is far better than the first one|this school is a lot better than the first one|this school is considerably better than the first one"><p><span class="n">2</span><span class="wrongq">This school is very better than the first one.</span></p><input type="text" aria-label="Sentence 2"><span class="fb"></span><span class="model">This school is much (far / a lot) better than the first one.</span></div>
+  <div class="item" data-ok="the more i practise, the more confident i feel|the more i practice, the more confident i feel"><p><span class="n">3</span><span class="wrongq">The more I practise, the more I feel confident.</span></p><input type="text" aria-label="Sentence 3"><span class="fb"></span><span class="model">The more I practise, the more confident I feel.</span></div>
+  <div class="item" data-ok="there are many more students here|there are a lot more students here|there are far more students here"><p><span class="n">4</span><span class="wrongq">There are much more students here.</span></p><input type="text" aria-label="Sentence 4"><span class="fb"></span><span class="model">There are many (far / a lot) more students here.</span></div>
+  <div class="item" data-ok="the smaller the class is, the quieter it is|the smaller the class, the quieter it is"><p><span class="n">5</span><span class="wrongq">The more small the class is, the quieter it is.</span></p><input type="text" aria-label="Sentence 5"><span class="fb"></span><span class="model">The smaller the class is, the quieter it is.</span></div>
+  <div class="item" data-ok="some children can't keep up with the class|some children cannot keep up with the class"><p><span class="n">6</span><span class="wrongq">Some children can't keep up the class.</span></p><input type="text" aria-label="Sentence 6"><span class="fb"></span><span class="model">Some children can't keep up with the class.</span></div>
+  <div class="item" data-ok="the placement is slightly longer than last year"><p><span class="n">7</span><span class="wrongq">The placement is slight longer than last year.</span></p><input type="text" aria-label="Sentence 7"><span class="fb"></span><span class="model">The placement is slightly longer than last year.</span></div>
+  <div class="item" data-ok="i have to decide soon. the sooner, the better|i have to decide soon the sooner, the better"><p><span class="n">8</span><span class="wrongq">I have to decide soon. Sooner, better!</span></p><input type="text" aria-label="Sentence 8"><span class="fb"></span><span class="model">I have to decide soon. The sooner, the better!</span></div>
+  <div class="row noprint"><button class="btn" id="checkA">Check my answers</button><button class="btn ghost" id="modelsA">Show model answers</button><span class="score" id="scoreA"></span></div>
+</section>
+
+<section class="card">
+  <p class="eyebrow">Part 5 · Your turn to write</p>
+  <h2>Inês's class blog is asking: "Which school shaped you, and what would you change about it?" Write your post.</h2>
+  <p>Read Inês's post, then write your own: 120–150 words. Compare your school with another one: a school you visited, a friend's school, or a system from the lesson.</p>
+  <div class="card post" style="padding:14px 16px">
+    <p class="by">Model · Inês Duarte · Year 4, Primary Education</p>
+    <p>I went to a small village school near Braga. There were only eleven students in my class, far fewer than in most city schools. Our teacher had a lot of autonomy, so we often had lessons outside. I think I thrived there because she knew each of us well. The smaller the class is, the harder it is to hide!</p>
+    <p style="margin-top:8px">When I moved to a big school in the city, I couldn't keep up with the others in English. Their level was considerably higher than mine, and some of them had private tutoring. That was the trade-off: my old school gave me confidence, but the new one gave me more opportunities. If I could change one thing, I would give village schools better language teachers. The earlier children start a language, the more time they have to enjoy it.</p>
+  </div>
+  <textarea id="column" rows="8" aria-label="Your post" placeholder="I went to…"></textarea>
+  <p class="score noprint" id="wc">0 words</p>
+  <ul class="checklist">
+    <li><label><input type="checkbox"><span>I used two strong or weak comparisons (<i>far, considerably, slightly, a bit…</i>).</span></label></li>
+    <li><label><input type="checkbox"><span>I used <i>the more…, the more…</i> (or <i>the smaller…, the better…</i>) at least once.</span></label></li>
+    <li><label><input type="checkbox"><span>I used at least four words from Lesson 6 (thrive, autonomy, trade-off, keep up with…).</span></label></li>
+    <li><label><input type="checkbox"><span>I used the past simple for my school days.</span></label></li>
+    <li><label><input type="checkbox"><span>I said what I would change, and why.</span></label></li>
+  </ul>
+  <div class="row noprint"><button class="btn ghost" id="copyJ">Copy my text</button><span class="score" id="copyMsg"></span></div>
+  <p class="score">Send your text to your teacher.</p>
+</section>
+
+<section class="card">
+  <p class="eyebrow">Part 6 · Speak</p>
+  <h2>Help Inês choose. Record a voice message with your advice.</h2>
+  <div class="card post" style="padding:14px 16px">
+    <p class="by">Message from Inês</p>
+    <p style="font-family:var(--display);font-size:20px;line-height:1.35">"I've seen all three schools now: Riverside, Oak Lane and Little Forest. I want to learn a lot, but I don't want to be exhausted. Which one should I choose for my placement?"</p>
+  </div>
+  <p>Look at the table in Part 2 again. Plan for two minutes with notes only, then record a 90-second answer. Listen to your recording and tick the list. Send it to your teacher.</p>
+  <ul class="checklist">
+    <li><label><input type="checkbox"><span>I recommended one school and compared it with the other two.</span></label></li>
+    <li><label><input type="checkbox"><span>I said how big the differences are (<i>far, considerably, slightly…</i>).</span></label></li>
+    <li><label><input type="checkbox"><span>I used one <i>the more…, the more…</i> sentence: voice up at the comma, down at the end.</span></label></li>
+    <li><label><input type="checkbox"><span>I was honest about the trade-off.</span></label></li>
+    <li><label><input type="checkbox"><span>My answer is between 1:15 and 1:45.</span></label></li>
+  </ul>
+</section>
+
+<section class="tip">
+  <p class="eyebrow">Tip of the week</p>
+  <h2>Read every article three times, but never the same way</h2>
+  <p>Good academic readers don't start at the first word and stop at the last one. Choose one short article in English this week, about any topic you like, and try this:</p>
+  <div class="tt">
+    <div><b>1. Skim · 1 minute</b>Read the title, the first sentence of each paragraph and the ending. Say the main idea in one sentence.</div>
+    <div><b>2. Scan · 1 minute</b>Write two questions about facts (Who? When? How many?). Look only for the answers.</div>
+    <div><b>3. Read · 5 minutes</b>Now read it all. Keep two useful phrases, not ten new words.</div>
+  </div>
+  <p>The more you skim first, the easier the third reading becomes, because you already know where the article is going.</p>
+</section>
+</div>
+
+<script>
+(function(){
+const shuffle=a=>{for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a};
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[’‘]/g,"'").replace(/[^a-z0-9' ]/g,' ').replace(/\s+/g,' ').trim();
+const vg=[...document.querySelectorAll('#vprof select')];const vo=vg.map(g=>g.dataset.gap).concat(['cram']).sort((a,b)=>a.localeCompare(b));
+vg.forEach(g=>{g.innerHTML='<option value="">……</option>'+vo.map(o=>`<option>${o}</option>`).join('');g.setAttribute('aria-label','Gap')});
+document.getElementById('checkV').onclick=()=>{let r=0;vg.forEach(g=>{const ok=g.value===g.dataset.gap;if(ok)r++;g.className=g.value?(ok?'ok':'no'):''});document.getElementById('scoreV').textContent=`${r} / ${vg.length}`};
+document.querySelectorAll('select[data-opts]').forEach(s=>{s.innerHTML='<option value="">……</option>'+shuffle(s.dataset.opts.split('|')).map(o=>`<option>${o}</option>`).join('');s.setAttribute('aria-label','Choose the words')});
+document.querySelectorAll('[data-sel-check]').forEach(b=>b.onclick=()=>{const p=b.closest('.card'),ss=[...p.querySelectorAll('select[data-ans]')];let r=0;ss.forEach(s=>{const ok=s.value===s.dataset.ans;if(ok)r++;s.className=s.value?(ok?'ok':'no'):''});p.querySelector('[data-sel-score]').textContent=`${r} / ${ss.length}`});
+document.getElementById('checkA').onclick=()=>{
+  const items=[...document.querySelectorAll('#partA .item')];let r=0;
+  items.forEach(it=>{const inp=it.querySelector('input'),fb=it.querySelector('.fb');const oks=it.dataset.ok.split('|');
+    if(!inp.value.trim()){inp.className='';fb.className='fb';fb.textContent='';return}
+    const ok=oks.some(o=>norm(o)===norm(inp.value));if(ok)r++;inp.className=ok?'ok':'no';fb.className='fb '+(ok?'ok':'no');
+    fb.textContent=ok?'Correct.':'Not yet. Check the comparative, the word before it (the / much / many) and the word order.';});
+  document.getElementById('scoreA').textContent=`${r} / ${items.length}`;
+};
+document.getElementById('modelsA').onclick=e=>{const p=document.getElementById('partA');p.classList.toggle('show-models');e.target.textContent=p.classList.contains('show-models')?'Hide model answers':'Show model answers'};
+const j=document.getElementById('column'),wc=document.getElementById('wc');
+j.oninput=()=>{const n=(j.value.trim().match(/\S+/g)||[]).length;wc.textContent=n+' words'+(n>=120&&n<=150?' · good length':'')};
+document.getElementById('copyJ').onclick=async()=>{const m=document.getElementById('copyMsg');
+  try{await navigator.clipboard.writeText(j.value);m.textContent='Copied.'}catch(e){j.focus();j.select();m.textContent='Text selected. Press Ctrl+C or Cmd+C to copy.'}};
+})();
+</script>
+</body></html>
